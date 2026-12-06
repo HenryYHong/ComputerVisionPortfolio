@@ -1,0 +1,58 @@
+{
+ "id": "japanese_ono_01",
+ "built": 1796343884,
+ "width": 1071,
+ "height": 1581,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.61
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00281
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00424
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.00047
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 3
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "meta": {
+  "id": "japanese_ono_01",
+  "title": "Ono Waterfall on the Kisokaidō (Kisokaidō Ono no bakufu), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri)",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1832",
+  "culture": "Japan",
+  "style": "ukiyo-e",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55020",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141248.jpg",
+  "license": "CC0",
+  "width": 2053,
+  "height": 3000,
+  "water": "Waterfall: a tall fall at the left edge dropping to a stream that runs under a small bridge at lower right.",
+  "depth_notes": "Roof, travelers and bridge in the near foreground, teahouse on a rock shelf in the middle, cliffs and a dark sky far behind; depth comes from overlap, size of figures, and cloud bands."
+ }
+}

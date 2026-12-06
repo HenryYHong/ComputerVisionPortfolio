@@ -1,0 +1,39 @@
+{
+ "id": "japanese_korean_geese_01",
+ "built": 1796349801,
+ "width": 611,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.0
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "depth_scale": 0.5,
+ "meta": {
+  "id": "japanese_korean_geese_01",
+  "title": "Wild geese descending to sandbar",
+  "artist": "Unidentified artist",
+  "date": "late 15th–early 16th century",
+  "culture": "Korea",
+  "style": "ink landscape",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/39888",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DT6930.jpg",
+  "license": "CC0",
+  "width": 1145,
+  "height": 3000,
+  "water": "Lake or wide river fills the middle of the tall image, with a small boat and sandbars; mist over the water.",
+  "depth_notes": "Pines and rocks at the bottom-left foreground, a pavilion on a promontory at right, flat water and sandbars in the middle, layered misty mountains at top; depth is shown by atmospheric haze, overlap and vertical position."
+ }
+}

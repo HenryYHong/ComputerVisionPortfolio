@@ -1,0 +1,66 @@
+[
+ {
+  "id": "chinese_bluegreen_albumleaf_04",
+  "similarity_to_previous": null
+ },
+ {
+  "id": "chinese_ink_mountains_05",
+  "similarity_to_previous": 0.883
+ },
+ {
+  "id": "chinese_bluegreen_waterfall_03",
+  "similarity_to_previous": 0.905
+ },
+ {
+  "id": "chinese_ink_streams_06",
+  "similarity_to_previous": 0.894
+ },
+ {
+  "id": "chinese_waterfall_02",
+  "similarity_to_previous": 0.887
+ },
+ {
+  "id": "japanese_yoro_01",
+  "similarity_to_previous": 0.814
+ },
+ {
+  "id": "japanese_ono_01",
+  "similarity_to_previous": 0.938
+ },
+ {
+  "id": "chinese_waterfall_01",
+  "similarity_to_previous": 0.875
+ },
+ {
+  "id": "japanese_kirifuri_01",
+  "similarity_to_previous": 0.789
+ },
+ {
+  "id": "indian_yamuna_bathing_01",
+  "similarity_to_previous": 0.75
+ },
+ {
+  "id": "indian_kota_pavilion_01",
+  "similarity_to_previous": 0.788
+ },
+ {
+  "id": "indian_krishna_cows_01",
+  "similarity_to_previous": 0.87
+ },
+ {
+  "id": "indian_river_mango_01",
+  "similarity_to_previous": 0.821
+ },
+ {
+  "id": "indian_mewar_hunt_01",
+  "similarity_to_previous": 0.688
+ },
+ {
+  "id": "japanese_korean_geese_01",
+  "similarity_to_previous": 0.535
+ },
+ {
+  "id": "japanese_sesson_01",
+  "similarity_to_previous": 0.673
+ }
+]

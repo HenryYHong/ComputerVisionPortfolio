@@ -1,0 +1,40 @@
+{
+ "id": "japanese_sesson_01",
+ "built": 1796349863,
+ "width": 2400,
+ "height": 1076,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.0
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "note": "A photo of a folding screen: the depth model reports the folds. The pipeline finds the joins, cuts them out, and lays the depth out from the painting instead: a plane receding to a high horizon, each body of ink rising from it, blank paper left as mist. The model adds the shape inside each mountain, run on the ink alone.",
+ "depth_scale": 0.5,
+ "meta": {
+  "id": "japanese_sesson_01",
+  "title": "Landscape",
+  "artist": "Sesson Shūkei",
+  "date": "16th century",
+  "culture": "Japan",
+  "style": "ink landscape (screen)",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/45072",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/LC-1982_244_16_cc-001.jpg",
+  "license": "CC0",
+  "width": 3000,
+  "height": 1345,
+  "water": "A waterfall cascades down the cliff at right-center and a bay with a distant boat lies on the left; mist drifts between the hills.",
+  "depth_notes": "Pines, a bridge and rocks in the near ground, wooded cliffs and buildings in the middle, pale misty mountains and water at the far left and top; depth is shown by ink tone fading, overlap and position."
+ }
+}

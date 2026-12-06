@@ -1,0 +1,51 @@
+{
+ "id": "japanese_kirifuri_01",
+ "built": 1796343884,
+ "width": 1090,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00101
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.0007
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 6
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "meta": {
+  "id": "japanese_kirifuri_01",
+  "title": "Kirifuri Waterfall at Kurokami Mountain in Shimotsuke (Shimotsuke Kurokamiyama Kirifuri no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri)",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1832",
+  "culture": "Japan",
+  "style": "ukiyo-e",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55019",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141247.jpg",
+  "license": "CC0",
+  "width": 1239,
+  "height": 1819,
+  "water": "Waterfall: a huge cascade fills the left and center of the image, pooling into foaming water at the bottom edge.",
+  "depth_notes": "Three small travelers in the foreground at the base, the massive white-blue fall and rock buttresses in the middle, trees and two figures on the upper right ridge; depth is shown by overlap, scale of the tiny figures, and position on the page, with little haze."
+ }
+}

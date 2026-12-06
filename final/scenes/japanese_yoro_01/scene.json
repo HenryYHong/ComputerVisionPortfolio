@@ -1,0 +1,58 @@
+{
+ "id": "japanese_yoro_01",
+ "built": 1796343884,
+ "width": 1116,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.52
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00752
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00463
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.00195
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 3
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "meta": {
+  "id": "japanese_yoro_01",
+  "title": "Yōrō Waterfall in Mino Province (Mino no Yōrō no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri)",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1827",
+  "culture": "Japan",
+  "style": "ukiyo-e",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55025",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141254.jpg",
+  "license": "CC0",
+  "width": 2093,
+  "height": 3000,
+  "water": "Waterfall: a tall straight cascade in the center, with spray at its base and a wave-like stream at lower left.",
+  "depth_notes": "A thatched roof and travelers in the near foreground, the waterfall and spray in the middle, green cliffs and clouds far above; the painter uses overlap, gradient haze/mist around the fall and size contrast."
+ }
+}
