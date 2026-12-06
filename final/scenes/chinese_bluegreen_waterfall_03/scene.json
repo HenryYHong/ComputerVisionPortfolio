@@ -1,0 +1,52 @@
+{
+ "id": "chinese_bluegreen_waterfall_03",
+ "built": 1796343882,
+ "width": 595,
+ "height": 1560,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.52
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00233
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00145
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.00036
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "water": "water.png",
+ "water_style": "warp",
+ "meta": {
+  "id": "chinese_bluegreen_waterfall_03",
+  "title": "Playing the Qin in a Secluded Valley",
+  "artist": "Wen Zhengming",
+  "date": "1548",
+  "culture": "Chinese",
+  "style": "blue-green landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1969.60",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1969.60/1969.60_print.jpg",
+  "license": "CC0",
+  "width": 1297,
+  "height": 3000,
+  "water": "Several cascades run through the central valley, from the misty gorge near the top down to a stream at the bottom.",
+  "depth_notes": "Bottom foreground has dark-green trees and rocks, a winding valley fills the middle, and jagged pale peaks rise at the top; depth comes from overlap, lighter washes and smaller scale with height."
+ }
+}

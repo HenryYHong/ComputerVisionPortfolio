@@ -1,0 +1,58 @@
+{
+ "id": "chinese_waterfall_02",
+ "built": 1796343882,
+ "width": 534,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.7
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.01219
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00321
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0022
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 1
+ },
+ "water": "water.png",
+ "water_style": "streaks",
+ "meta": {
+  "id": "chinese_waterfall_02",
+  "title": "Empty Arbor and Rapid Waterfall",
+  "artist": "Zhang Ning",
+  "date": "1468",
+  "culture": "Chinese",
+  "style": "ink and color landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1985.368",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1985.368/1985.368_print.jpg",
+  "license": "CC0",
+  "width": 1001,
+  "height": 3000,
+  "water": "A thin waterfall falls from the upper cliff at center-right down to a small stream pooling at the bottom left.",
+  "depth_notes": "Large pines and rocks fill the foreground, a pavilion sits at midground, and hazy cliffs rise at the top; depth is shown by overlapping tiers, soft wash on the far cliffs and the vertical stacking of planes."
+ }
+}

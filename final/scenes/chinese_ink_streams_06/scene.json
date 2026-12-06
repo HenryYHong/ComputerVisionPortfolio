@@ -1,0 +1,43 @@
+{
+ "id": "chinese_ink_streams_06",
+ "built": 1796184895,
+ "width": 601,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00218
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00078
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "meta": {
+  "id": "chinese_ink_streams_06",
+  "title": "Streams and Mountains",
+  "artist": "Xu Ben",
+  "date": "1372",
+  "culture": "Chinese",
+  "style": "ink landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1997.96",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1997.96/1997.96_print.jpg",
+  "license": "CC0",
+  "width": 1126,
+  "height": 3000,
+  "water": "A faint waterfall appears near the upper right of the central mountain, and a stream runs at the bottom near the grove and pavilion.",
+  "depth_notes": "Foreground trees and a pavilion sit at the bottom, a monumental mountain mass of stacked ridges rises through the middle, and the summit fades into the top; depth comes from stacked overlapping ridges, ink density and size."
+ }
+}

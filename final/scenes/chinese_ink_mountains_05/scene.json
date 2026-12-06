@@ -1,0 +1,43 @@
+{
+ "id": "chinese_ink_mountains_05",
+ "built": 1796184947,
+ "width": 653,
+ "height": 1557,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00014
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00012
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "meta": {
+  "id": "chinese_ink_mountains_05",
+  "title": "Summer Mountains (after Dong Yuan)",
+  "artist": "Huang Gongwang",
+  "date": "1290-1354",
+  "culture": "Chinese",
+  "style": "ink landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1992.1",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1992.1/1992.1_print.jpg",
+  "license": "CC0",
+  "width": 1284,
+  "height": 3000,
+  "water": "A hazy river or lake lies at the middle left, between the foreground trees and the distant shore.",
+  "depth_notes": "Reeds and trees stand in the bottom foreground, a misty water plane fills the middle, and a large dark ridge rises to the right with pale far peaks at the left; depth comes from haze, overlap and ink tone."
+ }
+}

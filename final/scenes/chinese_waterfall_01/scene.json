@@ -1,0 +1,59 @@
+{
+ "id": "chinese_waterfall_01",
+ "built": 1796343882,
+ "width": 699,
+ "height": 1557,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.4
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00177
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.003
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0003
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 2
+ },
+ "water": "water.png",
+ "water_style": "streaks",
+ "depth_scale": 0.65,
+ "meta": {
+  "id": "chinese_waterfall_01",
+  "title": "Scholar Watching the Waterfall",
+  "artist": "Luo Ping",
+  "date": "1764",
+  "culture": "Chinese",
+  "style": "figural ink landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1975.95",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1975.95/1975.95_print.jpg",
+  "license": "CC0",
+  "width": 1357,
+  "height": 3000,
+  "water": "A waterfall drops down the pale cliff face at the right edge, feeding a stream that curves across the bottom foreground.",
+  "depth_notes": "Two figures and foreground rocks sit near the bottom, a huge cliff towers on the right, and the pale empty left background suggests distance; depth comes from overlap, scale contrast and the blank misty space."
+ }
+}
