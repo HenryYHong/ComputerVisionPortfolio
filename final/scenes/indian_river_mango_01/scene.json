@@ -1,0 +1,58 @@
+{
+ "id": "indian_river_mango_01",
+ "built": 1796343883,
+ "width": 1158,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.45
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00731
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00873
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0036
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 6
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "meta": {
+  "id": "indian_river_mango_01",
+  "title": "Women Enjoying the River at the Forest's Edge",
+  "artist": "Unknown (Murshidabad or Lucknow)",
+  "date": "c. 1765",
+  "culture": "Mughal India (provincial)",
+  "style": "Mughal landscape miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/2013.351.a",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2013.351.a/2013.351.a_print.jpg",
+  "license": "CC0",
+  "width": 2171,
+  "height": 3000,
+  "water": "Women bathe and rest along a winding river that runs from the middle distance to the foreground, with a storm-dark sky above.",
+  "depth_notes": "Women on rocky banks and in the water are nearest; a huge fruiting mango tree fills the midground; flat green plain and storm clouds are far; depth comes from the river receding, overlap of banks and trees, and the darker, hazier sky."
+ }
+}

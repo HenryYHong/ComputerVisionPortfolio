@@ -1,0 +1,56 @@
+{
+ "id": "indian_krishna_cows_01",
+ "built": 1796240284,
+ "width": 1600,
+ "height": 1289,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.25
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00996
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00377
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 1e-05
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 16
+ },
+ "meta": {
+  "id": "indian_krishna_cows_01",
+  "title": "Krishna summoning the cows",
+  "artist": "Unknown",
+  "date": "c. 1780-90",
+  "culture": "Pahari kingdoms, Northern India",
+  "style": "Pahari miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1989.339",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1989.339/1989.339_print.jpg",
+  "license": "CC0",
+  "width": 3000,
+  "height": 2416,
+  "water": "A gray stream curves along the bottom and right through the herd, with egrets standing on its bank.",
+  "depth_notes": "Cows and cowherds in the foreground; Krishna and trees in the middle; green hills and a lightning storm cloud behind; depth by overlap, rolling hill layers, and a darker distant sky."
+ }
+}

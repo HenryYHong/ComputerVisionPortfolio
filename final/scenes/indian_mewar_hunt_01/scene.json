@@ -1,0 +1,49 @@
+{
+ "id": "indian_mewar_hunt_01",
+ "built": 1796179042,
+ "width": 1600,
+ "height": 1443,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00079
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00027
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 60
+ },
+ "meta": {
+  "id": "indian_mewar_hunt_01",
+  "title": "Maharana Jagat Singh II Hunting",
+  "artist": "Unknown",
+  "date": "1747",
+  "culture": "Rajput Kingdom of Mewar, Udaipur",
+  "style": "Rajput miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1998.102",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1998.102/1998.102_print.jpg",
+  "license": "CC0",
+  "width": 3000,
+  "height": 2706,
+  "water": "A thin dark strip of water or sky is visible at the top left, but no clear river or lake.",
+  "depth_notes": "Fleeing animals, hunters and a netted enclosure sit in the foreground; the Maharana's raised platform is mid-image; an elephant procession on a ridge is far; depth is shown by tilted ground planes, overlap of hill bands and smaller figures higher up the page."
+ }
+}

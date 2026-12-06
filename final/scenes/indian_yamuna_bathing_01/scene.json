@@ -1,0 +1,51 @@
+{
+ "id": "indian_yamuna_bathing_01",
+ "built": 1796343883,
+ "width": 1139,
+ "height": 1600,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00022
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00056
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 5
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "meta": {
+  "id": "indian_yamuna_bathing_01",
+  "title": "Krishna Playing with the Gopis in the Yamuna",
+  "artist": "Unknown",
+  "date": "c. 1770",
+  "culture": "Pahari kingdoms, Northern India",
+  "style": "Pahari miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/2018.118",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2018.118/2018.118_print.jpg",
+  "license": "CC0",
+  "width": 2135,
+  "height": 3000,
+  "water": "A river fills the lower two thirds of the image with stylized gray wave patterns where Krishna and the gopis swim.",
+  "depth_notes": "Swimmers are nearest; the river bank and clothes on the shore are in the middle; the tree and a flat yellow sky with sun are far; depth is shown by overlap and stacked bands rather than perspective."
+ }
+}
