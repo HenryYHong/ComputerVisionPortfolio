@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stepping Into Paintings: 3D Scenes from Traditional Asian Paintings</title>
+<style>
+  body { margin: 0; background: #fff; color: #222; font: 17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 24px; margin: 46px 0 10px; }
+  h3 { font-size: 19px; margin: 28px 0 6px; }
+  .byline { color: #555; margin: 0 0 4px; }
+  .links { margin: 10px 0 26px; }
+  .links a { margin-right: 18px; }
+  a { color: #8a2f22; }
+  figure { margin: 26px 0; }
+  figure img, figure video { width: 100%; display: block; }
+  figcaption { font-size: 14.5px; color: #555; margin-top: 6px; line-height: 1.45; }
+  .row { display: flex; gap: 8px; align-items: flex-start; }
+  .row > * { flex: 1 1 0; min-width: 0; }
+  .wide { margin-left: -60px; margin-right: -60px; }
+  @media (max-width: 960px) { .wide { margin-left: 0; margin-right: 0; } }
+  table { border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+  th, td { border-bottom: 1px solid #ddd; padding: 5px 12px 5px 0; text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  code { font: 14px/1.4 Menlo, Consolas, monospace; background: #f3f1ec; padding: 1px 4px; }
+  ol.refs { font-size: 14.5px; padding-left: 22px; }
+  ol.refs li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Stepping Into Paintings</h1>
+<p class="byline">3D scenes from traditional Asian paintings, with moving water</p>
+<p class="byline">Henry Hong, Kenneth Llontop, Oindree Chatterjee, Skyla Ma. CS180/280A, Fall 2026, UC Berkeley.</p>
+<p class="links"><a href="index.html">Open the viewer (16 paintings)</a> <a href="results.html">Numbers for every painting</a></p>
+<p class="byline" style="font-size:14.5px">Live: <a href="https://henryyhong.com/ComputerVisionPortfolio/final/report.html">henryyhong.com/ComputerVisionPortfolio/final/report.html</a> (drag the viewer to look around, scroll to step in)</p>
+
+<figure class="wide">
+  <div class="row">
+    <video src="report/kirifuri.mp4" poster="report/kirifuri.jpg" autoplay muted loop playsinline></video>
+    <video src="report/krishna.mp4" poster="report/krishna.jpg" autoplay muted loop playsinline style="flex-grow:1.8"></video>
+    <video src="report/scholar.mp4" poster="report/scholar.jpg" autoplay muted loop playsinline style="flex-grow:0.83"></video>
+  </div>
+  <figcaption>Three of the sixteen scenes, recorded from the viewer. Left: Hokusai, <i>Kirifuri Waterfall at Kurokami
+  Mountain</i> (c. 1832). Middle: <i>Krishna Summoning the Cows</i> (Pahari, c. 1780-90). Right: Luo Ping, <i>Scholar
+  Watching the Waterfall</i> (1764). The camera turns and steps in; the water flows; nothing else in the painting moves.</figcaption>
+</figure>
+
+<h2>What we set out to do</h2>
+<p>A painting shows a place nobody photographed. We wanted to let a viewer step into one: turn their head and see the
+near trees slide in front of the far hills, and see the river actually run. One painting goes in, and a 3D scene comes
+out that runs in a web page. The painting itself is not changed. Every brushstroke stays where the painter put it,
+and the only thing that moves on its own is the water.</p>
+<p>We worked with sixteen paintings from three traditions that show space in very different ways: Chinese landscape
+scrolls in ink and in blue and green, Indian court miniatures from Rajasthan, the Punjab Hills and Murshidabad, and
+Japanese and Korean work, from Hokusai's waterfall prints to a sixteenth-century ink landscape on a folding screen.</p>
+
+<h2>How it is done today, and where it stops working</h2>
+<p><b>3D photos.</b> Turning one image into something you can look around in is a known problem for photographs. The
+3D Ken Burns effect [3] and 3D photography with layered depth inpainting [2] take a depth map (from a network, or
+from a phone's depth camera), split the image into layers at the depth edges, and paint in what was hidden behind
+each edge. The older idea goes back to
+Tour Into the Picture [4], where a user marks a vanishing point and the picture is folded into a box with billboards
+in front, and Automatic Photo Pop-up [5], which labels ground, vertical surfaces and sky and folds the photo like a
+pop-up book. Our scenes are built the same way as [2]: depth, layers, and fill behind the layers. What changes is
+where the depth comes from and what is allowed to move.</p>
+<p><b>Making a still picture move.</b> Video Textures [6] loops a real video clip. Eulerian motion fields [7] learn
+from videos how water moves in a photo and animate it in 2D. 3D Cinemagraphy [8] combines that kind of animation with
+a camera move. Text2Cinemagraph [9] can animate existing paintings (Western ones, such as Bierstadt) by predicting
+the motion on a realistic twin of the image. All of these are trained on photos and videos of real scenes.</p>
+<p><b>Generating new scenes.</b> WonderJourney [10] starts from one image and generates a chain of new 3D scenes.
+It invents what is not in the picture, which is the opposite of what we want for a museum painting.</p>
+<p><b>Paintings specifically.</b> Kang et al. [16] estimate depth for East Asian landscape paintings by first
+translating the painting into a photo-like image and running a photo depth model on that. Their goal is depth for
+tactile 3D sculptures for blind and low-vision visitors, not views you can move through.</p>
+<p><b>Where it stops working.</b> The depth models these methods use learned depth from photographs and computer-rendered
+scenes, and a painting is neither. Most of the time Depth Anything V2 [1] reads a painting well, because painters use the same cues a
+camera sees: overlap, things getting smaller with distance, haze. But it fails in specific, repeatable ways (below),
+and the methods above inherit whatever it gets wrong. They also cut every depth edge into layers, which turns a
+mountain range into a row of cardboard cutouts.</p>
+
+<h2>What is new here</h2>
+<ul>
+  <li><b>Depth from the painting's own rules where the model fails.</b> Chinese, Korean and Japanese ink landscapes are
+  not painted with a camera's perspective. They are built largely from a few conventions: the ground recedes up the page,
+  mountains stand on it, and blank silk is water, mist or sky. Guo Xi's eleventh-century treatise names three ways
+  of showing distance this way (high, deep and level distance) [15]. For these paintings we lay the depth out from
+  those rules and use the depth model only for the local shape of each mountain. No retraining.</li>
+  <li><b>People and animals as their own pieces.</b> Figures are found, cut out, rounded, and stood at the depth of
+  the ground under their feet, so a herd of cows moves as cows and not as a smear on the hillside.</li>
+  <li><b>Only the water moves.</b> Water is outlined once by hand and animated in the viewer. We check it by
+  measuring which pixels change when the camera is still.</li>
+  <li><b>It all runs live in a browser</b> on a laptop, for sixteen paintings, and <code>pipeline/add.py</code> turns
+  any new picture into a scene with one command.</li>
+</ul>
+<p>The parts we used were made by others: Depth Anything V2 [1], Grounding DINO [12], Segment Anything [11] and
+Stable Diffusion inpainting [13]. What we built is everything around them, and most of our time went into finding
+out where they go wrong on paintings and what to do about it.</p>
+
+<h2>Data</h2>
+<p>Sixteen open-access (CC0) scans from the Cleveland Museum of Art and The Metropolitan Museum of Art, almost all
+3,000 pixels on the long side (we build at 1,600, and 2,400 for the wide screen): six Chinese, five Indian, four Japanese and one Korean. The museums also give title, artist,
+date and a description, which we kept with each scene. The scans are good, but they are scans of objects, and that
+showed up everywhere:</p>
+<ul>
+  <li>Six include a strip of the white mount around the painting. The depth model reads the strip as a near frame.</li>
+  <li>The Sesson landscape is a photo of a six-panel folding screen standing in a zigzag. Each panel is lit
+  differently, and there are gold strips at two of the joins.</li>
+  <li>The Korean scroll <i>Wild Geese Descending to a Sandbar</i> is faded silk with very little ink left on it.</li>
+  <li>Many paintings carry inscriptions and seals, which are on the surface of the paper and not in the scene.</li>
+</ul>
+<p>There is no true depth for a painting, so there is no ground truth to train on or test against. That decided how
+we measure success (below).</p>
+
+<h2>How a painting becomes a scene</h2>
+<figure>
+  <img src="report/plates_krishna.jpg" alt="The layers of the Krishna scene">
+  <figcaption>The layers of one scene. Each one is a colored surface pushed into depth in the viewer. When the camera
+  moves, the layers behind show through where the front one tears at a depth edge.</figcaption>
+</figure>
+<ol>
+  <li><b>Depth.</b> Depth Anything V2 (Base) on the painting. The model's depth edges are soft ramps a few pixels
+  wide. As a 3D surface a ramp is a skirt that stretches when the camera moves, so we sharpen them into steps.</li>
+  <li><b>Fixes for the painting type.</b> A scroll landscape gets a rule that the sky is farthest and depth only
+  recedes going up the page. A mount strip's false near band is taken off. For ink landscapes the depth is laid out
+  from the ink instead (next section).</li>
+  <li><b>Figures.</b> Grounding DINO finds boxes for the words "a person. a woman. a cow. a deer. ..." on overlapping tiles,
+  because figures in a miniature are small. SAM turns each box into a mask. The detector makes mistakes (a tree trunk
+  and a pond came back as cows), so each painting has a short hand-written list of detections to drop and boxes to
+  add. A tight herd is one group: as separate cutouts, overlapping cows stood at different depths and their heads slid
+  off their bodies. Each figure is removed from the painting, stood at the depth of its lowest point, and rounded like
+  a balloon inflated inside its outline.</li>
+  <li><b>Layers and fill.</b> Plate 0 is the painting with the figures taken out and repainted. Plate 1 repaints a
+  band on the near side of every depth edge with what is just across it, so the grass around a cow continues under it.
+  The last plate is a backdrop with everything painted out. The fill mirrors the background across the hole's border
+  and fades to a smooth wash. An optional second pass repaints it with Stable Diffusion 1.5 inpainting, first on a
+  half-size copy so it sees more of the painting, then at full size for the brushwork. It matters most on the
+  paintings with figures cut out, where the holes are largest.</li>
+  <li><b>Water.</b> We outline the water by hand in <code>annotate.html</code> and draw a flow arrow. The mask keeps
+  only the water's main colors inside the outline (k-means) so people, boats and rocks stay still. In the viewer,
+  three copies of the water slide along the flow and cross-fade, with their clocks offset across the stream so the
+  resets never line up. It loops without a seam.
+  In ink paintings the water is bare paper, so the motion is drawn as faint ink-toned lines instead.</li>
+  <li><b>Viewer.</b> three.js. Each plate is a dense mesh moved into depth by a vertex shader, with a window the shape
+  of the painting in front. Drag to turn, scroll to step in, keys to move. A "journey" mode orders the paintings by
+  similarity, using the depth model's own DINOv2 [14] features as an image embedding, and walks from one to the next.</li>
+</ol>
+<figure>
+  <img src="report/figures_krishna.jpg" alt="Figures found on the Krishna painting, and the painting without them">
+  <figcaption>Figures on <i>Krishna Summoning the Cows</i>. The detector found 9 of about 30 cows, so the rest are
+  hand-drawn boxes, and each overlapping herd is one group. Right: plate 0, repainted where the figures were. Some of it
+  is wrong (the swirl at the lower left is left over from the figures), but it only shows when the camera turns.</figcaption>
+</figure>
+<figure>
+  <img src="report/side2_krishna.jpg" alt="The Krishna scene seen from the side">
+  <figcaption>The same scene from far off to the side, with the depth exaggerated and the window removed: the cows
+  and the cowherds are separate pieces standing on the hillside. In the viewer the turn is limited, so you never see
+  it like this.</figcaption>
+</figure>
+
+<h2>Ink landscapes: depth from the painting's own rules</h2>
+<p>Two paintings broke the depth model completely. On the Sesson screen it reports the folds of the screen and
+nothing of the landscape. On <i>Wild Geese</i> it reads the scroll inside out: the bare silk of the sky comes out
+near, and the darkest mountains come out as the farthest thing on the page, a deep pit in the upper left. Our first
+fixes kept the model's layout and patched it: a rule that the sky is far, then mountains cut out by hand and stood on
+the ground. They still looked wrong. The cut-out mountains popped out of the page like the cows do, and a mountain
+range is not a row of cards.</p>
+<figure>
+  <img src="report/depth_geese.jpg" alt="Wild Geese: painting, model depth, our depth">
+  <figcaption><i>Wild Geese Descending to a Sandbar</i> (Korea, late 15th to early 16th century, The Met). Middle: the
+  depth model puts the sky near and the mountains in a pit. Right: our layout, with the water receding up the page and
+  each body of land standing on it.</figcaption>
+</figure>
+<p>What worked was to stop asking the model for the overall layout and build it the way these paintings are built:</p>
+<ol>
+  <li><b>A ground plane.</b> These landscapes are painted from a high place looking out over water and land. For a
+  camera above a flat plane, inverse distance is a straight line in the image row, so the base depth is a ramp from
+  the bottom edge to a horizon high on the page.</li>
+  <li><b>Land from the ink.</b> Where there is ink there is land, and blank silk is water, mist or cloud. Each
+  connected body of ink is one landform. It sits on the plane at its lowest point and leans back as it rises, and past
+  its outline it falls back to the plane over a wide soft edge. So the mountains are part of one continuous surface,
+  with no depth edges to tear and nothing to fill.</li>
+  <li><b>The model's local shape.</b> The model's overall layout is wrong on these paintings, but locally it is right
+  in a way the rules cannot be: a clump of pines stands off the cliff, a crag is round. It also reads much better once
+  the paper is flattened to one tone and only the ink is kept. So we take only its fine detail (its depth minus a
+  blurred copy of itself), only on and around ink, and add it to the layout.</li>
+  <li><b>Writing stays flat.</b> Ink that stands on no ground (an inscription, a seal, birds in the sky) is left flat on
+  the sky.</li>
+</ol>
+<figure>
+  <img src="report/depth_sesson.jpg" alt="Sesson screen: photo, model depth, our depth">
+  <figcaption>Sesson Shūkei, <i>Landscape</i> (16th century, The Met), a six-panel folding screen. The model reports
+  six folds. The pipeline recognizes a screen by its evenly spaced joins, cuts the joins out, evens the paper tone
+  across them, and builds the depth from the ink.</figcaption>
+</figure>
+<figure class="wide">
+  <video src="report/sesson.mp4" poster="report/sesson.jpg" autoplay muted loop playsinline></video>
+  <figcaption>The Sesson screen in the viewer. The mountains rise out of the low cloud instead of popping out of it.</figcaption>
+</figure>
+<p>Everything here is measured against the painting itself, not tuned for one painting: sizes scale with the
+picture, and "ink" means dark compared with the painting's own darkest strokes (the faded scroll's strongest stroke is
+36 gray levels under the silk; the screen's is 76). The screen needs no settings at all; a folding screen is found
+automatically by its joins. For other ink paintings this layout is one option, <code>"depth": "ink"</code>. We tried
+to switch it on automatically and could not separate <i>Wild Geese</i> from <i>Summer Mountains</i>, a scroll where
+the model does fine, by ink coverage or by the shape of the model's depth.</p>
+
+<h2>Measuring success</h2>
+<p>With no true depth for a painting, we measured three things we could check, and looked at every scene from many
+angles at full screen resolution.</p>
+
+<h3>1. Is the depth in the right order?</h3>
+<p>We placed 41 pairs of points where the order is clear in the painting (a figure in front of a hill, a near bank
+and a far peak), between one and four per painting, and checked whether the near point comes out nearer.</p>
+<table>
+  <tr><th>Depth</th><th class="n">Pairs in the right order</th></tr>
+  <tr><td>Depth Anything V2 Small</td><td class="n">35 / 41</td></tr>
+  <tr><td>Depth Anything V2 Base</td><td class="n">34 / 41</td></tr>
+  <tr><td>Our scenes, as shown in the viewer</td><td class="n">39 / 41</td></tr>
+</table>
+<p>The pairs are a small first set placed from small previews, so these numbers are a rough check and not a
+benchmark. They also miss the worst failure: the three pairs on <i>Wild Geese</i> came out right even in the raw
+model, because none of them touches the pit. The two pairs our scenes still get wrong are on the Kota painting and on
+the blue-green landscape <i>Playing the Qin</i>.</p>
+
+<h3>2. How much of the view has to be invented?</h3>
+<p>When the camera turns, things behind the front layer come into view, and something has to be painted there. For
+each painting and angle we render the scene with the layers behind on and off and count the pixels that only exist
+because of the fill.</p>
+<figure>
+  <img src="report/holes_chart.jpg" alt="Holes vs camera turn">
+  <figcaption>Share of the view that is fill, for each painting, as the camera turns. At the viewer's limit
+  (0.2 radians, about 11 degrees) it is 2.9% on average, and at most 4.5%. The lowest line is the Sesson screen, which on the
+  ink layout has no depth edges at all. <i>Wild Geese</i>, on the same layout, is fourth lowest.</figcaption>
+</figure>
+<figure>
+  <img src="report/fill_yamuna.jpg" alt="Holes with fill off and on">
+  <figcaption>What the fill is for, on <i>Krishna Playing with the Gopis in the Yamuna</i>. Left: the camera turned,
+  front surface only. The dark outlines around the bundle of clothes and the rock are holes. Right: the same view
+  with the layers behind.</figcaption>
+</figure>
+<p>We set the turn limit from this and from looking: past about 0.2 radians the fill is large enough to read as
+smears. Stepped in close, near things slide further across the view, so the limit shrinks to half.</p>
+
+<h3>3. Does anything move that should not?</h3>
+<p>With the camera still, we grab frames two seconds apart and paint every pixel that changed. Only water should light up.</p>
+<figure>
+  <div class="row">
+    <img src="report/motion_scholar.jpg" alt="Motion map, Scholar Watching the Waterfall">
+    <img src="report/motion_mango.jpg" alt="Motion map, Women Enjoying the River">
+  </div>
+  <figcaption>About 1% of each painting changes, and all of it is water. The two women bathing in the river
+  and the scholar beside the stream stay still. An earlier water outline on Hokusai's <i>Ono Waterfall</i> had exactly this
+  problem: it cut across the cliff that bulges over the fall, and part of the cliff slid down with the water.</figcaption>
+</figure>
+
+<h3>Video Textures</h3>
+<p>Our proposal planned to loop the water with Video Textures [6]. Since a painting has no video, we made a clip by
+warping the water and searched it for the best loop. The jump at the loop point was still 2.7 to 4.2 times a normal
+frame-to-frame change, and 2.0 to 2.5 times after a cross-fade. It was visible, so the viewer uses the three-copy
+loop described above, which has no seam by construction.</p>
+
+<h2>More scenes</h2>
+<figure class="wide">
+  <div class="row">
+    <video src="report/mango.mp4" poster="report/mango.jpg" autoplay muted loop playsinline></video>
+    <video src="report/yamuna.mp4" poster="report/yamuna.jpg" autoplay muted loop playsinline></video>
+    <video src="report/kota.mp4" poster="report/kota.jpg" autoplay muted loop playsinline style="flex-grow:1.25"></video>
+    <video src="report/geese.mp4" poster="report/geese.jpg" autoplay muted loop playsinline style="flex-grow:0.62"></video>
+  </div>
+  <figcaption><i>Women Enjoying the River at the Forest's Edge</i> (Murshidabad or Lucknow, c. 1765), <i>Krishna Playing
+  with the Gopis in the Yamuna</i> (Pahari, c. 1770), <i>Royal Women Shooting from a Pavilion</i> (Kota, c. 1810) and
+  <i>Wild Geese Descending to a Sandbar</i>. All sixteen are in the <a href="index.html">viewer</a>.</figcaption>
+</figure>
+
+<h2>What did not work, and what it taught us</h2>
+<ul>
+  <li><b>OpenCV inpainting for the fill.</b> Telea inpainting dragged the colors of a figure's outline across the
+  hole as long streaks, which looked like the figure stretching when the camera moved. Mirroring the background across
+  the hole's border keeps wave lines and grass going behind a figure.</li>
+  <li><b>Diffusion fill that sees too much.</b> The first diffusion fill painted seated men into the river, and behind
+  a tree it painted more tree. It needed a prompt that only describes paint, to start from the mirror fill, and to be
+  blind to the near side of every edge it fills behind.</li>
+  <li><b>Mountains as cutouts.</b> On the ink landscapes we cut mountains out like figures, first at one depth each,
+  then leaning back. Both looked like stage flats. The fix was to stop cutting: one continuous surface.</li>
+  <li><b>Fixing the page border.</b> Near and far things slide by different amounts at the edge of the page, so the
+  border bulges and tears. Mirroring the painting past its edge doubled inscriptions and seals. Pinning the depth flat
+  near the border made the picture squeeze and stretch whenever the camera moved, which looked worse. A window at the
+  depth the camera turns around was the answer.</li>
+  <li><b>Detecting ink landscapes automatically.</b> See above. It stays a one-line option.</li>
+</ul>
+
+<h2>Limits and next steps</h2>
+<ul>
+  <li>The turn is limited to about 11 degrees. Further than that you see the fill, and it shows.</li>
+  <li>Figures the detector misses and nobody boxes stay part of the painting's surface.</li>
+  <li>Water outlines are drawn by hand, and they are a quick first pass on most paintings.</li>
+  <li>The depth-order pairs are few and rough. More pairs from several people, or a small study where viewers compare
+  scenes, would say more than our numbers do.</li>
+  <li>The next experiment we would run: a segmentation model fine-tuned on a few hundred outlined water regions from
+  paintings, to replace the hand outlines.</li>
+</ul>
+
+<h2>Running it</h2>
+<p>The built scenes are in the repository, so the viewer only needs a static server (<code>cd web; python3 -m
+http.server</code>). <code>pipeline/build_scene.py</code> rebuilds the depth and layers, <code>pipeline/figures.py</code>
+the figure masks, <code>pipeline/water.py</code> the water, and <code>pipeline/add.py picture.jpg</code> does all of
+it for a new picture. The README has the details of every step and every setting.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>L. Yang, B. Kang, Z. Huang, et al. Depth Anything V2. NeurIPS 2024. <a href="https://arxiv.org/abs/2406.09414">arXiv:2406.09414</a></li>
+  <li>M.-L. Shih, S.-Y. Su, J. Kopf, J.-B. Huang. 3D Photography using Context-aware Layered Depth Inpainting. CVPR 2020. <a href="https://arxiv.org/abs/2004.04727">arXiv:2004.04727</a></li>
+  <li>S. Niklaus, L. Mai, J. Yang, F. Liu. 3D Ken Burns Effect from a Single Image. ACM TOG 2019. <a href="https://arxiv.org/abs/1909.05483">arXiv:1909.05483</a></li>
+  <li>Y. Horry, K. Anjyo, K. Arai. Tour Into the Picture: Using a Spidery Mesh Interface to Make Animation from a Single Image. SIGGRAPH 1997. <a href="https://doi.org/10.1145/258734.258854">doi:10.1145/258734.258854</a></li>
+  <li>D. Hoiem, A. A. Efros, M. Hebert. Automatic Photo Pop-up. SIGGRAPH 2005. <a href="https://dhoiem.cs.illinois.edu/projects/popup/">project page</a></li>
+  <li>A. Schödl, R. Szeliski, D. H. Salesin, I. Essa. Video Textures. SIGGRAPH 2000. <a href="https://www.microsoft.com/en-us/research/publication/video-textures/">paper</a></li>
+  <li>A. Holynski, B. Curless, S. M. Seitz, R. Szeliski. Animating Pictures with Eulerian Motion Fields. CVPR 2021. <a href="https://arxiv.org/abs/2011.15128">arXiv:2011.15128</a></li>
+  <li>X. Li, Z. Cao, H. Sun, et al. 3D Cinemagraphy from a Single Image. CVPR 2023. <a href="https://arxiv.org/abs/2303.05724">arXiv:2303.05724</a></li>
+  <li>A. Mahapatra, A. Siarohin, H.-Y. Lee, S. Tulyakov, J.-Y. Zhu. Text-Guided Synthesis of Eulerian Cinemagraphs. SIGGRAPH Asia 2023. <a href="https://arxiv.org/abs/2307.03190">arXiv:2307.03190</a></li>
+  <li>H.-X. Yu, H. Duan, J. Hur, et al. WonderJourney: Going from Anywhere to Everywhere. CVPR 2024. <a href="https://arxiv.org/abs/2312.03884">arXiv:2312.03884</a></li>
+  <li>A. Kirillov, E. Mintun, N. Ravi, et al. Segment Anything. ICCV 2023. <a href="https://arxiv.org/abs/2304.02643">arXiv:2304.02643</a></li>
+  <li>S. Liu, Z. Zeng, T. Ren, et al. Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection. ECCV 2024. <a href="https://arxiv.org/abs/2303.05499">arXiv:2303.05499</a></li>
+  <li>R. Rombach, A. Blattmann, D. Lorenz, P. Esser, B. Ommer. High-Resolution Image Synthesis with Latent Diffusion Models. CVPR 2022. <a href="https://arxiv.org/abs/2112.10752">arXiv:2112.10752</a>. We used the Stable Diffusion 1.5 inpainting checkpoint.</li>
+  <li>M. Oquab, T. Darcet, T. Moutakanni, et al. DINOv2: Learning Robust Visual Features without Supervision. TMLR 2024. <a href="https://arxiv.org/abs/2304.07193">arXiv:2304.07193</a></li>
+  <li>Guo Xi, <i>Linquan Gaozhi</i> (The Lofty Message of Forests and Streams), 11th century: the "three distances" of
+  high distance (looking up at a peak from its foot), deep distance (looking from the front of a mountain into what lies
+  behind it) and level distance (looking from a near mountain across to far ones). Summary from the National Palace
+  Museum's <a href="https://artsandculture.google.com/story/MAVhq9CUx6JmSQ">page on Guo Xi's <i>Early Spring</i></a>.</li>
+  <li>S. Kang, Y. Park, H. Park, J. Yi. Scene Depth Estimation from Traditional Oriental Landscape Paintings. 2024. <a href="https://arxiv.org/abs/2403.03408">arXiv:2403.03408</a></li>
+</ol>
+<p style="font-size:14.5px;color:#555">Paintings: Cleveland Museum of Art and The Metropolitan Museum of Art, open access (CC0).
+Title, artist, date and a link to the museum's page for each one are shown in the viewer.</p>
+
+</main>
+</body>
+</html>
