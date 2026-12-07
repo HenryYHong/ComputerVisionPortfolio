@@ -25,7 +25,6 @@ const camera = new THREE.PerspectiveCamera(FOV, 1, 0.02, 100);
 const state = { zFar: 1.8, sway: true, water: true, depthView: false, wire: false, fill: true,
   speed: 1, yaw: 0, pitch: 0, dolly: 0, panX: 0, panY: 0, t: 0 };
 let current = null;      // { info, plates: [mesh], aspect }
-const loader = new THREE.TextureLoader();
 
 const VERT = /* glsl */`
   uniform sampler2D uDepth;
@@ -172,34 +171,136 @@ const FRAG = /* glsl */`
     gl_FragColor = vec4(col, a);
   }`;
 
+// one download per file: a click on a painting that is already downloading
+// (its thumbnail was hovered) waits for that download instead of starting over
+const inflight = new Map();    // url -> Promise<Blob>, only while downloading
+function getBlob(url, priority, signal) {
+  if (inflight.has(url)) return inflight.get(url);
+  const p = fetch(url, { priority: priority || 'auto', signal }).then((r) => {
+    if (!r.ok) throw new Error(`${r.status} ${url}`);
+    return r.blob();
+  });
+  inflight.set(url, p);
+  p.then(() => inflight.delete(url), () => inflight.delete(url));
+  return p;
+}
+
 function loadTex(url, nearest) {
-  return new Promise((res, rej) => loader.load(url, (t) => {
-    t.colorSpace = THREE.NoColorSpace;   // the shader passes colors straight through
-    if (nearest) { t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; }
-    else { t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; }
-    res(t);
-  }, undefined, rej));
+  return getBlob(url).then((blob) => new Promise((res, rej) => {
+    const img = new Image(), src = URL.createObjectURL(blob);
+    img.onload = () => {
+      URL.revokeObjectURL(src);
+      const t = new THREE.Texture(img);
+      t.colorSpace = THREE.NoColorSpace;   // the shader passes colors straight through
+      if (nearest) { t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; }
+      else { t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; }
+      t.needsUpdate = true;
+      res(t);
+    };
+    img.onerror = () => { URL.revokeObjectURL(src); rej(new Error('bad image ' + url)); };
+    img.src = src;
+  }));
 }
 
 // some paintings use only part of the slider's relief (scene.json depth_scale)
 function zEff(info) { return 1 + (state.zFar - 1) * ((info && info.depth_scale) || 1); }
 let loadToken = 0;
+const loadingEl = document.getElementById('loading');
+const titles = new Map();      // id -> short title, for the loading label
+
+function markThumb(id) {
+  for (const im of document.querySelectorAll('#gallery img')) {
+    const on = im.dataset.id === id;
+    im.classList.toggle('on', on);
+    if (on) im.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+}
+
+// every image a scene needs, with the build stamp (a new build gets new URLs,
+// so the browser never reuses old images)
+function sceneFiles(info) {
+  const v = '?v=' + (info.built || 0);
+  const fs = info.water ? [info.water] : [];
+  for (const p of info.plates) fs.push(p.color, p.depth);
+  if (info.figures) fs.push(info.figures.color, info.figures.depth, info.figures.alpha);
+  return fs.map((f) => f + v);
+}
+
+// download a painting before it is clicked (its thumbnail is hovered or
+// touched, it is next in the strip, or, on a laptop, all of them one by one
+// in the background), so the click itself is quick
+const warmed = new Map();      // id -> Promise of true (downloaded) or false
+function prefetch(id, priority, signal) {
+  if (!id) return Promise.resolve(false);
+  if (!warmed.has(id)) {
+    const base = `./scenes/${id}/`;
+    warmed.set(id, fetch(base + 'scene.json', { signal }).then((r) => r.json())
+      .then((info) => Promise.all(sceneFiles(info).map((f) => getBlob(base + f, priority, signal))))
+      .then(() => true, () => { warmed.delete(id); return false; }));
+  }
+  return warmed.get(id);
+}
+// one background download at a time; a click on another painting stops it,
+// so it never slows down what the person asked for
+let bg = null;                 // { id, ctrl }
+function background(id) {
+  if (warmed.has(id)) return warmed.get(id);
+  const me = { id, ctrl: new AbortController() };
+  bg = me;
+  return prefetch(id, 'low', me.ctrl.signal).finally(() => { if (bg === me) bg = null; });
+}
+let busy = false;              // a painting is loading: background downloads wait
+async function prefetchAll(ids) {
+  if (navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ''))) return;
+  const queue = [...ids], tries = new Map();
+  while (queue.length) {
+    while (busy || bg) await new Promise((r) => setTimeout(r, 250));
+    const id = queue.shift();
+    if (!(await background(id)) && (tries.get(id) || 0) < 2) { tries.set(id, (tries.get(id) || 0) + 1); queue.push(id); }
+  }
+}
+
 async function loadScene(id) {
   const my = ++loadToken;      // a newer call makes this one stale
+  busy = true;
+  if (bg && bg.id !== id) bg.ctrl.abort();
+  markThumb(id);               // show the click landed right away
+  const later = setTimeout(() => {
+    if (my !== loadToken) return;
+    loadingEl.textContent = `Loading ${titles.get(id) || 'painting'}…`;
+    loadingEl.classList.add('show');
+  }, 150);
+  try {
+    await buildScene(id, my);
+  } catch (e) {
+    if (my !== loadToken) return;     // a newer click took over
+    if (current) markThumb(current.id);
+    throw e;
+  } finally {
+    clearTimeout(later);
+    if (my === loadToken) { loadingEl.classList.remove('show'); busy = false; }
+  }
+}
+
+async function buildScene(id, my) {
   const base = `./scenes/${id}/`;
   const info = await (await fetch(base + 'scene.json', { cache: 'no-store' })).json();
   const v = '?v=' + (info.built || 0);      // new build, new URLs: the browser must not reuse old images
   const aspect = info.width / info.height;
   // one vertex every ~2 image pixels (finer = smoother outlines, more triangles)
   const sx = Math.round(info.width / 2), sy = Math.round(info.height / 2);
-  const geo = new THREE.PlaneGeometry(2, 2, sx, sy);
-  let water = null;
-  if (info.water) water = await loadTex(base + info.water + v, false).catch(() => null);
+  // all the images at once: one after another took 1 to 3 s per painting
+  const f = info.figures;
+  const [water, plateTex, figTex] = await Promise.all([
+    info.water ? loadTex(base + info.water + v, false).catch(() => null) : null,
+    Promise.all(info.plates.map((p) => Promise.all([loadTex(base + p.color + v, false), loadTex(base + p.depth + v, true)]))),
+    f ? Promise.all([loadTex(base + f.color + v, false), loadTex(base + f.depth + v, true), loadTex(base + f.alpha + v, false)]) : null,
+  ]);
   if (water) water.colorSpace = THREE.NoColorSpace;
+  const geo = new THREE.PlaneGeometry(2, 2, sx, sy);
   const plates = [];
   for (let i = 0; i < info.plates.length; i++) {
-    const [color, depth] = await Promise.all([
-      loadTex(base + info.plates[i].color + v, false), loadTex(base + info.plates[i].depth + v, true)]);
+    const [color, depth] = plateTex[i];
     const last = i === info.plates.length - 1;
     const mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG,
@@ -224,9 +325,7 @@ async function loadScene(id) {
   if (info.figures) {
     // people and animals, cut out of the painting and built as their own
     // rounded shapes (pipeline/build_scene.py, figure_plate)
-    const f = info.figures;
-    const [color, depth, alpha] = await Promise.all([
-      loadTex(base + f.color + v, false), loadTex(base + f.depth + v, true), loadTex(base + f.alpha + v, false)]);
+    const [color, depth, alpha] = figTex;
     const mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, transparent: true,
       uniforms: {
@@ -256,7 +355,7 @@ async function loadScene(id) {
   }
   if (current) current.plates[0].geometry.dispose();
   for (const m of plates) scene.add(m);
-  current = { info, plates, aspect, water };
+  current = { id, info, plates, aspect, water };
   setFrame(aspect);
   const m = info.meta || {};
   document.getElementById('title').textContent = (m.title || id).split(' (')[0];
@@ -270,7 +369,11 @@ async function loadScene(id) {
   if (info.note) { const n = document.createElement('div'); n.textContent = info.note; n.style.marginTop = '6px'; document.getElementById('sub').append(n); }
   document.getElementById('bWater').style.display = water ? '' : 'none';
   resetView(); applyState(); resize();
-  for (const im of document.querySelectorAll('#gallery img')) im.classList.toggle('on', im.dataset.id === id);
+  // on a phone or tablet (no background downloads) fetch just the next
+  // painting in the strip, the likeliest next click
+  const ims = [...document.querySelectorAll('#gallery img')];
+  const k = ims.findIndex((im) => im.dataset.id === id);
+  if (k >= 0 && !matchMedia('(pointer: fine)').matches) setTimeout(() => { if (!bg && !busy) background(ims[(k + 1) % ims.length].dataset.id); }, 800);
   history.replaceState(null, '', '#' + id);
 }
 
@@ -422,15 +525,30 @@ window.viewer = { state, scene, set(o) { Object.assign(state, o); applyState(); 
 (async function start() {
   const index = await (await fetch('./scenes/index.json')).json();
   const gal = document.getElementById('gallery');
+  // a mouse wheel scrolls the strip sideways when it is wider than the window
+  gal.addEventListener('wheel', (e) => {
+    if (gal.scrollWidth <= gal.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    gal.scrollLeft += e.deltaY; e.preventDefault();
+  }, { passive: false });
   for (const p of index) {
     const im = document.createElement('img');
     im.src = `./scenes/${p.id}/thumb.jpg`; im.alt = p.title; im.title = p.title; im.dataset.id = p.id; im.loading = 'lazy';
     im.addEventListener('click', () => { stopJourney(); loadScene(p.id); });
+    im.addEventListener('pointerenter', () => prefetch(p.id));
+    im.addEventListener('touchstart', () => prefetch(p.id), { passive: true });
+    titles.set(p.id, p.title.split(' (')[0].split(', from')[0]);
     gal.appendChild(im);
   }
   const want = location.hash.slice(1);
   const bg = new THREE.Color('#1d1a16'); scene.background = bg;
-  await loadScene(index.find((p) => p.id === want) ? want : index[0].id);
+  const first = index.find((p) => p.id === want) ? want : index[0].id;
+  await loadScene(first);
   window.viewer.ready = true;
+  // with a mouse (a laptop, not a phone) fetch every other painting in the
+  // background, in strip order from the one shown, so every click is quick
+  if (matchMedia('(pointer: fine)').matches && !navigator.webdriver) {
+    const k = index.findIndex((p) => p.id === first);
+    setTimeout(() => prefetchAll([...index.slice(k + 1), ...index.slice(0, k)].map((p) => p.id)), 1500);
+  }
   requestAnimationFrame(frame);
 })();

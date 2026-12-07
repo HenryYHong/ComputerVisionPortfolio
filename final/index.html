@@ -29,10 +29,14 @@
   #hint { position: fixed; left: 18px; bottom: 102px; font-size: 12px; opacity: .6; pointer-events: none; }
   #gallery { position: fixed; left: 0; right: 0; bottom: 0; height: 92px; display: flex; gap: 8px;
     padding: 8px 12px; overflow-x: auto; background: #12100d; border-top: 1px solid #2c2822; }
-  #gallery img { height: 76px; width: auto; border-radius: 3px; opacity: .55; cursor: pointer;
-    border: 2px solid transparent; flex: none; }
+  #gallery img { height: 76px; width: auto; min-width: 48px; object-fit: cover; border-radius: 3px;
+    opacity: .7; cursor: pointer; border: 2px solid transparent; flex: none; }
   #gallery img:hover { opacity: .9; }
   #gallery img.on { opacity: 1; border-color: var(--paper); }
+  #loading { position: fixed; left: 50%; bottom: 108px; transform: translateX(-50%); display: none;
+    background: rgba(29,26,22,.88); border: 1px solid rgba(241,234,219,.25); border-radius: 6px;
+    padding: 6px 12px; font-size: 13px; pointer-events: none; }
+  #loading.show { display: block; }
 </style>
 </head>
 <body>
@@ -54,8 +58,9 @@
   </div>
 </div>
 <div id="hint">Drag to look around. Scroll to step in. Arrow keys or WASD to move.</div>
+<div id="loading"></div>
 <div id="gallery"></div>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
-<script type="module" src="./viewer.js?v=17"></script>
+<script type="module" src="./viewer.js?v=18"></script>
 </body>
 </html>
