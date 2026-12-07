@@ -19,12 +19,12 @@
    "edge_fraction": 0.0
   }
  ],
- "note": "A photo of a folding screen: the depth model reports the folds. The pipeline finds the joins, cuts them out, and lays the depth out from the painting instead: a plane receding to a high horizon, each body of ink rising from it, blank paper left as mist. The model adds the shape inside each mountain, run on the ink alone.",
+ "note": "A photo of a folding screen. The depth model sees only its folds, so the joins are cut out and the depth is laid out from the ink.",
  "depth_scale": 0.5,
  "meta": {
   "id": "japanese_sesson_01",
   "title": "Landscape",
-  "artist": "Sesson Shūkei",
+  "artist": "Follower of Sesson Shūkei",
   "date": "16th century",
   "culture": "Japan",
   "style": "ink landscape (screen)",
