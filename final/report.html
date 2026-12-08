@@ -73,15 +73,14 @@ from a phone's depth camera), find where it jumps, and paint in what was hidden 
 result as layers. The older idea goes back to Tour Into the Picture [4], which was made for paintings as well as
 photos: a user marks a vanishing point, the background is folded into a box, and foreground objects stand on its
 floor as hand-cut billboards. Chinese and Japanese landscapes have no single vanishing point, so the box does not fit
-them. Automatic Photo Pop-up [5] which labels ground, vertical surfaces and sky and folds the photo like a
-pop-up book. Our scenes are built the same way as [2]: depth, layers, and fill behind the layers. What changes is
+them. Automatic Photo Pop-up [5] labels ground, walls and sky in a photo, and folds it like a pop-up book. Our scenes are built the same way as [2]: depth, layers, and fill behind the layers. What changes is
 where the depth comes from and what is allowed to move.</p>
 <p><b>Making a still picture move.</b> Video Textures [6] turns a short real video clip into an endless one by
 jumping between frames that look alike. Chuang et al. [17] animate a single picture, paintings by Monet and Van Gogh
 among them: a user cuts it into layers, the hole behind each layer is filled, and each layer (water, boats, clouds,
 plants) gets its own looping motion. Our water is closest to this, with the layers placed in 3D. Eulerian motion fields [7] learn
 from videos how water moves in a photo and animate it in 2D. 3D Cinemagraphy [8] combines that kind of animation with
-a camera move. Text2Cinemagraph [9] can animate existing paintings (Western ones, such as Bierstadt) by predicting
+a camera move. Text2Cinemagraph [9] can animate existing paintings (Western ones, such as a Bierstadt landscape) by predicting
 the motion on a realistic twin of the image. Except for [17], where a person sets up the motion by hand, all of these
 get their motion from real video: a clip of the scene itself [6], or motion learned from videos of real scenes.</p>
 <p><b>Generating new scenes.</b> WonderJourney [10] starts from one image and generates a chain of new 3D scenes.
@@ -101,11 +100,10 @@ separate pieces, they looked like a row of cardboard cutouts.</p>
   <li><b>Depth from the painting's own rules where the model fails.</b> Chinese, Korean and Japanese ink landscapes are
   not painted with a camera's perspective. They are built largely from a few conventions: the ground recedes up the page,
   mountains stand on it, and blank silk is water, mist or sky. Guo Xi's treatise on landscape (eleventh century,
-  written down by his son) names three ways of showing distance: high, deep and level distance [15]. Our layout is the
-  simplest form of one of them, a viewer high above a ground plane looking across water and land to far mountains,
-  closest to level distance. For the two ink paintings where the model fails outright (the folding screen and
+  written down by his son) names three ways of showing distance: high, deep and level distance [15]. Our layout is a simple
+  version of level distance: a viewer high above the ground, looking across water and land to far mountains. For the two ink paintings where the model fails outright (the folding screen and
   <i>Wild Geese</i>), we lay the depth out this way and use the depth model only for the local shape of each
-  mountain. No retraining. The other ink scrolls keep the model's depth with a rule that the sky is farthest.</li>
+  mountain. We did not retrain anything. The other ink scrolls keep the model's depth with a rule that the sky is farthest.</li>
   <li><b>People and animals as their own pieces, found automatically.</b> Tour Into the Picture [4] stood hand-cut
   billboards on the floor of its box. We find the figures with Grounding DINO and SAM, round them, keep a tight herd
   as one piece, and stand each at the depth of the ground under its feet, so a herd of cows moves as cows and not as
@@ -132,7 +130,7 @@ showed up everywhere:</p>
   <li>Many paintings carry inscriptions and seals, which are on the surface of the paper and not in the scene.</li>
 </ul>
 <p>There is no true depth for a painting, so there is no ground truth to train on or test against. That decided how
-we measure success (below).</p>
+we measured success (below).</p>
 
 <h2>How a painting becomes a scene</h2>
 <figure>
@@ -166,7 +164,7 @@ we measure success (below).</p>
   three copies of the water slide along the flow and cross-fade, with their clocks offset across the stream so the
   resets never line up. It loops without a seam.
   In ink paintings the water is bare paper, so the motion is drawn as faint ink-toned lines instead.</li>
-  <li><b>Viewer.</b> three.js. Each plate is a dense mesh moved into depth by a vertex shader, with a window the shape
+  <li><b>Viewer.</b> The viewer is built with three.js. Each plate is a dense mesh moved into depth by a vertex shader, with a window the shape
   of the painting in front. Drag to turn, scroll to step in, keys to move. A "journey" mode orders the paintings by
   similarity, using the depth model's own DINOv2 [14] features as an image embedding, and walks from one to the next.</li>
 </ol>
@@ -225,8 +223,8 @@ the ground. They still looked wrong: the cut-out mountains popped out of the pag
 Geese</i> runs with the same values: sizes scale with the picture, and "ink" means dark compared with the painting's own darkest strokes (the faded scroll's strongest stroke is
 36 gray levels under the silk; the screen's is 76). The screen needs no settings at all; a folding screen is found
 automatically by its joins. For other ink paintings this layout is one option, <code>"depth": "ink"</code>. We tried
-to switch it on automatically and could not separate <i>Wild Geese</i> from <i>Summer Mountains</i>, a scroll where
-the model, with the scroll rule, does fine, by ink coverage or by the shape of the model's depth.</p>
+to turn it on automatically, using how much ink a painting has or the shape of the model's depth, but neither told
+<i>Wild Geese</i> apart from <i>Summer Mountains</i>, a scroll the model already handles well with the scroll rule.</p>
 
 <h2>Measuring success</h2>
 <p>With no true depth for a painting, we measured three things we could check, and looked at every scene from many
@@ -241,7 +239,7 @@ and a far peak), between one and four per painting, and checked whether the near
   <tr><td>Depth Anything V2 Base</td><td class="n">34 / 41</td></tr>
   <tr><td>Our scenes, as shown in the viewer</td><td class="n">39 / 41</td></tr>
 </table>
-<p>One pair between Small and Base is noise at this size; we build with Base. The pairs are a small first set placed from small previews, so these numbers are a rough check and not a
+<p>With this few pairs, a one-pair gap between Small and Base is noise; we build with Base. The pairs are a small first set placed from small previews, so these numbers are a rough check and not a
 benchmark. They also miss the worst failure: the three pairs on <i>Wild Geese</i> came out right even in the raw
 model, because none of them compares a mountain with the sky above it. The two pairs our scenes still get wrong are on the Kota painting and on
 the blue-green landscape <i>Playing the Qin</i>.</p>
@@ -310,18 +308,18 @@ loop described above, which has no seam by construction.</p>
   a tree it painted more tree. It needed a prompt that only describes paint, to start from the mirror fill, and to be
   blind to the near side of every edge it fills behind.</li>
   <li><b>Mountains as cutouts.</b> On the ink landscapes we cut mountains out like figures, first at one depth each,
-  then leaning back. Both looked like stage flats. The fix was to stop cutting: one continuous surface.</li>
+  then leaning back. Both looked like stage flats. What fixed it was not cutting them out at all, and keeping the land as one surface.</li>
   <li><b>Fixing the page border.</b> Near and far things slide by different amounts at the edge of the page, so the
   border bulges and tears. Mirroring the painting past its edge doubled inscriptions and seals. Pinning the depth flat
-  near the border made the picture squeeze and stretch whenever the camera moved, which looked worse. A window at the
-  depth the camera turns around was the answer.</li>
-  <li><b>Detecting ink landscapes automatically.</b> See above. It stays a one-line option.</li>
+  near the border made the picture squeeze and stretch whenever the camera moved, which looked worse. What worked was a
+  window placed at the depth the camera turns around.</li>
+  <li><b>Detecting ink landscapes automatically.</b> We could not do it reliably (see above), so it stays a one-line option.</li>
 </ul>
 
 <h2>Limits and next steps</h2>
 <ul>
-  <li>A drag turns the camera at most about 11 degrees, and the idle sway adds up to 3 more. Further than that you see
-  the fill, and it shows.</li>
+  <li>A drag turns the camera at most about 11 degrees, and the idle sway adds up to 3 more. Past that, the painted-in
+  areas start to show.</li>
   <li>Figures the detector misses and nobody boxes stay part of the painting's surface.</li>
   <li>Water outlines are drawn by hand, a quick first pass on all eight paintings that have them.</li>
   <li>The depth-order pairs are few and rough. More pairs from several people, or a small study where viewers compare
