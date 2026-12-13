@@ -24,6 +24,7 @@
   @media (max-width: 960px) { .wide { margin-left: 0; margin-right: 0; } }
   @media (max-width: 600px) { .row { flex-wrap: wrap; } .row > * { flex-basis: 40%; } }
   .print-only { display: none; }
+  @media print { .no-print { display: none; } }
   @media print { .print-only { display: block; } figure img { max-height: 8.4in; width: auto; max-width: 100%; margin: 0 auto; } }
   table { border-collapse: collapse; font-size: 15px; margin: 12px 0; }
   th, td { border-bottom: 1px solid #ddd; padding: 5px 12px 5px 0; text-align: left; vertical-align: top; }
@@ -40,7 +41,7 @@
 <h1>Stepping Into Paintings</h1>
 <p class="byline">3D scenes from traditional Asian paintings, with moving water</p>
 <p class="byline">Henry Hong, Kenneth Llontop, Oindree Chatterjee, Skyla Ma. CS180/280A, Fall 2026, UC Berkeley.</p>
-<p class="links"><a href="index.html">Open the viewer (16 paintings: drag to look around, scroll to step in)</a> <a href="results.html">Numbers for every painting</a></p>
+<p class="links"><a href="index.html">Open the viewer (16 paintings: drag to look around, scroll to step in)</a> <a href="results.html">Numbers for every painting</a> <a class="no-print" href="stepping-into-paintings-report.pdf">Write-up as a PDF</a></p>
 <p class="byline" style="font-size:14.5px">This page, with the clips playing: <a href="https://henryyhong.com/ComputerVisionPortfolio/final/report.html">henryyhong.com/ComputerVisionPortfolio/final/report.html</a></p>
 <p class="byline print-only" style="font-size:14.5px">In this PDF the clips are still frames. They play on the page above, and the viewer is at henryyhong.com/ComputerVisionPortfolio/final.</p>
 
