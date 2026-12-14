@@ -1,6 +1,6 @@
 {
  "id": "chinese_ink_mountains_05",
- "built": 1796184947,
+ "built": 1796726611,
  "width": 653,
  "height": 1557,
  "model": "Depth-Anything-V2-Base",
@@ -39,5 +39,26 @@
   "height": 3000,
   "water": "A hazy river or lake lies at the middle left, between the foreground trees and the distant shore.",
   "depth_notes": "Reeds and trees stand in the bottom foreground, a misty water plane fills the middle, and a large dark ridge rises to the right with pale far peaks at the left; depth comes from haze, overlap and ink tone."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.734569,
+   -2.797359,
+   1.136019,
+   0.356782,
+   -0.366374
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 1,
+  "terraces": 11,
+  "cutouts": 2,
+  "lift": {},
+  "wall_row": -0.9603,
+  "limit_row": -0.9603
  }
 }

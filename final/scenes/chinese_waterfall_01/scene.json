@@ -1,6 +1,6 @@
 {
  "id": "chinese_waterfall_01",
- "built": 1796343882,
+ "built": 1796726616,
  "width": 699,
  "height": 1557,
  "model": "Depth-Anything-V2-Base",
@@ -18,7 +18,7 @@
   {
    "color": "color1.jpg",
    "depth": "depth1.png",
-   "edge_fraction": 0.003
+   "edge_fraction": 0.00299
   },
   {
    "color": "color2.jpg",
@@ -35,7 +35,41 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 2
+  "count": 2,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a man",
+    "box": [
+     0.25751,
+     0.465,
+     0.48212,
+     0.66602
+    ],
+    "foot": [
+     0.35193,
+     0.66602
+    ],
+    "near": 0.14977
+   },
+   {
+    "k": 2,
+    "label": "a person",
+    "box": [
+     0.11874,
+     0.46885,
+     0.25608,
+     0.68208
+    ],
+    "foot": [
+     0.18026,
+     0.68208
+    ],
+    "near": 0.19126
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "streaks",
@@ -55,5 +89,31 @@
   "height": 3000,
   "water": "A waterfall drops down the pale cliff face at the right edge, feeding a stream that curves across the bottom foreground.",
   "depth_notes": "Two figures and foreground rocks sit near the bottom, a huge cliff towers on the right, and the pale empty left background suggests distance; depth comes from overlap, scale contrast and the blank misty space."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.678348,
+   -3.7142,
+   2.1836,
+   0.264112,
+   -0.302222
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 3,
+  "terraces": 11,
+  "cutouts": 1,
+  "lift": {
+   "1": [
+    -0.33204,
+    -0.33204
+   ]
+  },
+  "wall_row": -0.7057,
+  "limit_row": -0.7057
  }
 }

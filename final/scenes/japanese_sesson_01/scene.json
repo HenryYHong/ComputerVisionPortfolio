@@ -1,6 +1,6 @@
 {
  "id": "japanese_sesson_01",
- "built": 1796349863,
+ "built": 1796727449,
  "width": 2400,
  "height": 1076,
  "model": "Depth-Anything-V2-Base",
@@ -36,5 +36,26 @@
   "height": 1345,
   "water": "A waterfall cascades down the cliff at right-center and a bay with a distant boat lies on the left; mist drifts between the hills.",
   "depth_notes": "Pines, a bridge and rocks in the near ground, wooded cliffs and buildings in the middle, pale misty mountains and water at the far left and top; depth is shown by ink tone fading, overlap and position."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.661301,
+   -1.256391,
+   -0.3673,
+   0.20085,
+   -0.12756
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 11,
+  "cutouts": 6,
+  "lift": {},
+  "wall_row": -0.6827,
+  "limit_row": -0.6827
  }
 }

@@ -1,0 +1,346 @@
+{
+ "id": "indian_krishna_cows_01_wide",
+ "built": 1796727367,
+ "width": 2400,
+ "height": 1675,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.25
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00751
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00469
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.00051
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 16,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a woman man",
+    "box": [
+     0.47792,
+     0.36537,
+     0.56625,
+     0.69254
+    ],
+    "foot": [
+     0.52208,
+     0.69254
+    ],
+    "near": 0.47468
+   },
+   {
+    "k": 2,
+    "label": "a deer an animal",
+    "box": [
+     0.1825,
+     0.70269,
+     0.31083,
+     0.84716
+    ],
+    "foot": [
+     0.21875,
+     0.84716
+    ],
+    "near": 0.73011
+   },
+   {
+    "k": 3,
+    "label": "a cow a deer a lion an animal",
+    "box": [
+     0.27583,
+     0.71642,
+     0.41875,
+     0.85552
+    ],
+    "foot": [
+     0.32292,
+     0.85552
+    ],
+    "near": 0.7417
+   },
+   {
+    "k": 4,
+    "label": "a person a woman",
+    "box": [
+     0.20708,
+     0.49433,
+     0.28542,
+     0.70806
+    ],
+    "foot": [
+     0.23792,
+     0.70806
+    ],
+    "near": 0.53768
+   },
+   {
+    "k": 5,
+    "label": "a deer a tiger",
+    "box": [
+     0.46125,
+     0.67701,
+     0.56958,
+     0.82269
+    ],
+    "foot": [
+     0.49375,
+     0.82269
+    ],
+    "near": 0.68377
+   },
+   {
+    "k": 6,
+    "label": "group",
+    "box": [
+     0.56125,
+     0.56716,
+     0.70625,
+     0.76239
+    ],
+    "foot": [
+     0.65708,
+     0.76239
+    ],
+    "near": 0.58854
+   },
+   {
+    "k": 7,
+    "label": "group",
+    "box": [
+     0.26792,
+     0.56836,
+     0.49417,
+     0.73612
+    ],
+    "foot": [
+     0.37875,
+     0.73612
+    ],
+    "near": 0.72587
+   },
+   {
+    "k": 8,
+    "label": "group",
+    "box": [
+     0.63875,
+     0.71284,
+     0.83333,
+     0.85672
+    ],
+    "foot": [
+     0.7725,
+     0.85672
+    ],
+    "near": 0.79648
+   },
+   {
+    "k": 9,
+    "label": "group",
+    "box": [
+     0.57667,
+     0.46269,
+     0.83333,
+     0.65075
+    ],
+    "foot": [
+     0.78792,
+     0.65075
+    ],
+    "near": 0.43435
+   },
+   {
+    "k": 10,
+    "label": "a person a woman",
+    "box": [
+     0.34458,
+     0.39164,
+     0.38375,
+     0.53313
+    ],
+    "foot": [
+     0.36417,
+     0.53313
+    ],
+    "near": 0.37094
+   },
+   {
+    "k": 11,
+    "label": "group",
+    "box": [
+     0.32833,
+     0.39164,
+     0.44917,
+     0.5791
+    ],
+    "foot": [
+     0.40708,
+     0.5791
+    ],
+    "near": 0.38618
+   },
+   {
+    "k": 12,
+    "label": "cow",
+    "box": [
+     0.41083,
+     0.72657,
+     0.4625,
+     0.79164
+    ],
+    "foot": [
+     0.41875,
+     0.79164
+    ],
+    "near": 0.66716
+   },
+   {
+    "k": 13,
+    "label": "a bird",
+    "box": [
+     0.56083,
+     0.76657,
+     0.62,
+     0.81015
+    ],
+    "foot": [
+     0.59417,
+     0.81015
+    ],
+    "near": 0.71708
+   },
+   {
+    "k": 14,
+    "label": "a bird",
+    "box": [
+     0.32958,
+     0.26925,
+     0.34833,
+     0.30806
+    ],
+    "foot": [
+     0.33208,
+     0.30806
+    ],
+    "near": 0.28093
+   },
+   {
+    "k": 15,
+    "label": "a bird",
+    "box": [
+     0.36333,
+     0.12597,
+     0.37417,
+     0.15164
+    ],
+    "foot": [
+     0.37167,
+     0.15164
+    ],
+    "near": 0.29899
+   },
+   {
+    "k": 16,
+    "label": "a bird",
+    "box": [
+     0.24458,
+     0.25373,
+     0.25625,
+     0.2794
+    ],
+    "foot": [
+     0.24625,
+     0.2794
+    ],
+    "near": 0.34136
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 25% added on each side, 15% above and below).",
+ "window": [
+  0.16667,
+  0.11522,
+  0.83333,
+  0.88478
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "indian_krishna_cows_01_wide",
+  "title": "Krishna summoning the cows, imagined wider",
+  "artist": "Unknown",
+  "date": "c. 1780-90",
+  "culture": "Pahari kingdoms, Northern India",
+  "style": "Pahari miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1989.339",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1989.339/1989.339_print.jpg",
+  "license": "CC0",
+  "width": 3000,
+  "height": 2416,
+  "water": "A gray stream curves along the bottom and right through the herd, with egrets standing on its bank.",
+  "depth_notes": "Cows and cowherds in the foreground; Krishna and trees in the middle; green hills and a lightning storm cloud behind; depth by overlap, rolling hill layers, and a darker distant sky.",
+  "expanded_from": "indian_krishna_cows_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.923878,
+   -3.133501,
+   1.292263,
+   0.000227,
+   -0.001764
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 5,
+  "terraces": 11,
+  "cutouts": 23,
+  "lift": {
+   "14": [
+    0.38388,
+    0.14837
+   ],
+   "15": [
+    0.69672,
+    0.09189
+   ],
+   "16": [
+    0.4412,
+    0.06446
+   ]
+  },
+  "wall_row": 0.074,
+  "limit_row": 0.074
+ }
+}

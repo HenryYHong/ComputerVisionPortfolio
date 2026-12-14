@@ -1,6 +1,6 @@
 {
  "id": "chinese_bluegreen_waterfall_03",
- "built": 1796343882,
+ "built": 1796726603,
  "width": 595,
  "height": 1560,
  "model": "Depth-Anything-V2-Base",
@@ -48,5 +48,26 @@
   "height": 3000,
   "water": "Several cascades run through the central valley, from the misty gorge near the top down to a stream at the bottom.",
   "depth_notes": "Bottom foreground has dark-green trees and rocks, a winding valley fills the middle, and jagged pale peaks rise at the top; depth comes from overlap, lighter washes and smaller scale with height."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.809435,
+   -2.582841,
+   0.794028,
+   0.007168,
+   -0.005218
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 11,
+  "cutouts": 6,
+  "lift": {},
+  "wall_row": -0.9699,
+  "limit_row": -0.9699
  }
 }

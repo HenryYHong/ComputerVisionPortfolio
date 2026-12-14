@@ -1,29 +1,29 @@
 {
  "id": "japanese_ono_01",
- "built": 1796343884,
+ "built": 1796727440,
  "width": 1071,
  "height": 1581,
  "model": "Depth-Anything-V2-Base",
  "short_side": 518,
  "edge_tau": 0.045,
  "cuts": [
-  0.61
+  0.6
  ],
  "plates": [
   {
    "color": "color0.jpg",
    "depth": "depth0.png",
-   "edge_fraction": 0.00281
+   "edge_fraction": 0.00279
   },
   {
    "color": "color1.jpg",
    "depth": "depth1.png",
-   "edge_fraction": 0.00424
+   "edge_fraction": 0.00441
   },
   {
    "color": "color2.jpg",
    "depth": "depth2.png",
-   "edge_fraction": 0.00047
+   "edge_fraction": 0.00043
   },
   {
    "color": "color3.jpg",
@@ -35,7 +35,56 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 3
+  "count": 3,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a man",
+    "box": [
+     0.57703,
+     0.7704,
+     0.68347,
+     0.90829
+    ],
+    "foot": [
+     0.61251,
+     0.90829
+    ],
+    "near": 0.29915
+   },
+   {
+    "k": 3,
+    "label": "a",
+    "box": [
+     0.72923,
+     0.75269,
+     0.85061,
+     0.90133
+    ],
+    "foot": [
+     0.77031,
+     0.90133
+    ],
+    "near": 0.29676
+   },
+   {
+    "k": 4,
+    "label": "a person a man",
+    "box": [
+     0.87208,
+     0.77103,
+     0.95145,
+     0.88741
+    ],
+    "foot": [
+     0.91223,
+     0.88741
+    ],
+    "near": 0.30918
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "warp",
@@ -54,5 +103,39 @@
   "height": 3000,
   "water": "Waterfall: a tall fall at the left edge dropping to a stream that runs under a small bridge at lower right.",
   "depth_notes": "Roof, travelers and bridge in the near foreground, teahouse on a rock shelf in the middle, cliffs and a dark sky far behind; depth comes from overlap, size of figures, and cloud bands."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   -0.185609,
+   2.707441,
+   -3.893208,
+   -0.23671,
+   0.676025
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 4,
+  "cutouts": 2,
+  "lift": {
+   "1": [
+    -0.81658,
+    -0.81658
+   ],
+   "3": [
+    -0.80266,
+    -0.80266
+   ],
+   "4": [
+    -0.77482,
+    -0.7991
+   ]
+  },
+  "wall_row": -0.7814,
+  "limit_row": -0.7814
  }
 }

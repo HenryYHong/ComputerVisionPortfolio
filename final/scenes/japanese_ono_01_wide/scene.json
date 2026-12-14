@@ -1,0 +1,140 @@
+{
+ "id": "japanese_ono_01_wide",
+ "built": 1796727444,
+ "width": 1927,
+ "height": 2055,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.22
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00245
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00209
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.00016
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 3,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a man",
+    "box": [
+     0.54281,
+     0.70803,
+     0.60197,
+     0.81411
+    ],
+    "foot": [
+     0.56253,
+     0.81411
+    ],
+    "near": 0.3979
+   },
+   {
+    "k": 2,
+    "label": "a",
+    "box": [
+     0.6274,
+     0.6944,
+     0.69486,
+     0.80876
+    ],
+    "foot": [
+     0.65023,
+     0.80876
+    ],
+    "near": 0.39287
+   },
+   {
+    "k": 3,
+    "label": "a person a man",
+    "box": [
+     0.7068,
+     0.70852,
+     0.75091,
+     0.79805
+    ],
+    "foot": [
+     0.72911,
+     0.79805
+    ],
+    "near": 0.38804
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 40% added on each side, 15% above and below).",
+ "window": [
+  0.22211,
+  0.11533,
+  0.77789,
+  0.88467
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "japanese_ono_01_wide",
+  "title": "Ono Waterfall on the Kisokaidō (Kisokaidō Ono no bakufu), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), imagined wider",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1832",
+  "culture": "Japan",
+  "style": "ukiyo-e",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55020",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141248.jpg",
+  "license": "CC0",
+  "width": 2053,
+  "height": 3000,
+  "water": "Waterfall: a tall fall at the left edge dropping to a stream that runs under a small bridge at lower right.",
+  "depth_notes": "Roof, travelers and bridge in the near foreground, teahouse on a rock shelf in the middle, cliffs and a dark sky far behind; depth comes from overlap, size of figures, and cloud bands.",
+  "expanded_from": "japanese_ono_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.97929,
+   -3.323963,
+   1.023337,
+   0.209523,
+   -0.785012
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 4,
+  "terraces": 30,
+  "cutouts": 2,
+  "lift": {},
+  "wall_row": -0.9197,
+  "limit_row": -0.9197
+ }
+}

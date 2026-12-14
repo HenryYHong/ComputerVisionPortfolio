@@ -1,6 +1,6 @@
 {
  "id": "japanese_korean_geese_01",
- "built": 1796349801,
+ "built": 1796727438,
  "width": 611,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
@@ -35,5 +35,26 @@
   "height": 3000,
   "water": "Lake or wide river fills the middle of the tall image, with a small boat and sandbars; mist over the water.",
   "depth_notes": "Pines and rocks at the bottom-left foreground, a pavilion on a promontory at right, flat water and sandbars in the middle, layered misty mountains at top; depth is shown by atmospheric haze, overlap and vertical position."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.670528,
+   -1.949433,
+   0.332575,
+   -0.029214,
+   0.029362
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 1,
+  "terraces": 1,
+  "cutouts": 10,
+  "lift": {},
+  "wall_row": 0.4734,
+  "limit_row": 0.2
  }
 }

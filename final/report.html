@@ -111,7 +111,9 @@ separate pieces, they looked like a row of cardboard cutouts.</p>
   a smear on the hillside.</li>
   <li><b>Only the water moves.</b> On the eight paintings with water, it is outlined once by hand and animated in
   the viewer, in 3D with the rest of the scene. We check it by measuring which pixels change when the camera is still.</li>
-  <li><b>It all runs live in a browser</b> on a laptop, for sixteen paintings, and <code>pipeline/add.py</code> turns
+  <li><b>Walking into the painting.</b> A walk mode stands the painting up as a stage set, with the people and
+  animals as cards you can walk up to, and eleven paintings are imagined past their frame (Kenneth's part, below).</li>
+  <li><b>It all runs live in a browser</b> on a laptop, for sixteen paintings plus their eleven wider versions, and <code>pipeline/add.py</code> turns
   any new picture into a 3D scene with one command (its water still needs a hand outline).</li>
 </ul>
 <p>The parts we used were made by others: Depth Anything V2 [1], Grounding DINO [12], Segment Anything [11] and
@@ -300,6 +302,40 @@ loop described above, which has no seam by construction.</p>
   <i>Wild Geese Descending to a Sandbar</i>. All sixteen are in the <a href="index.html">viewer</a>.</figcaption>
 </figure>
 
+<h2>Walking in, and past the frame</h2>
+<p>Kenneth added two ways to go further than turning your head. Both stay off until you ask for them, so the default
+view of every painting is unchanged.</p>
+<p><b>Walk.</b> The Walk button puts you inside the painting at eye height. We read the picture the way Tour Into the
+Picture [4] does, as ground seen from above, here at 35 degrees. Whatever stands up from the ground (a tree, a cliff,
+a pavilion) is found from where its foot meets the ground and stood up as one piece, and the people and animals from
+our figure step become cards that stand at their feet and turn to face you. With Stage on, the scene is built like a
+theater set: a flat floor, repainted under the cutouts, walls at a few distances at the back, and flat cutouts in
+between. Depth only decides where each piece stands, never its shape, so a depth error moves a piece a little instead
+of tearing it. W and S walk, A and D step sideways, and clicking a figure walks you up to it.</p>
+<figure class="wide">
+  <img src="report/walk_mango.jpg" alt="Walking into the river painting: the women and trees stand as cutouts on a flat floor">
+  <figcaption>Walking into <i>Women Enjoying the River at the Forest's Edge</i>: the women and the trees stand as
+  cutouts on a flat floor, and the far bank stands as a wall.</figcaption>
+</figure>
+<p><b>Imagined wider.</b> For eleven paintings, Stable Diffusion inpainting [13] painted past the edges: 25 to 40%
+more on each side and 15% above and below, a ring at a time, guided by a short description of what is in the scene.
+At rest a mat covers the new part, so you see the painting as it is. Turning the camera slides the imagined part into
+view, and the Window button shows all of it. Inside the frame the original's own depth, figures and water are kept.
+This is the one place we invent anything, so it is always labeled "imagined wider" and the painting itself is never
+changed, which is what separates it from WonderJourney [10].</p>
+<figure class="wide">
+  <div class="row">
+    <img src="report/walk_krishna_original.jpg" alt="Krishna Summoning the Cows as painted" style="flex-grow:1.24">
+    <img src="report/walk_krishna_wider.jpg" alt="Krishna Summoning the Cows imagined wider" style="flex-grow:1.43">
+  </div>
+  <figcaption><i>Krishna Summoning the Cows</i> as painted (left) and imagined wider, with the mat's window off (right).</figcaption>
+</figure>
+<p>The margins came out well on four of the Indian paintings (the Mewar hunt, the Yamuna, Krishna and the river with
+mangoes) and only fairly on the Japanese prints and Chinese scrolls, where the model added things that do not belong
+there: a Mount Fuji, a title box, fake calligraphy. On the other ink paintings it filled the blank silk and mist with
+detail, so they have no wider version. In the walk, the stage set mattered most on the tall prints and scrolls, where
+walking through per-pixel depth gave shards and walls you stood inside.</p>
+
 <h2>What did not work, and what it taught us</h2>
 <ul>
   <li><b>OpenCV inpainting for the fill.</b> Telea inpainting dragged the colors of a figure's outline across the
@@ -322,6 +358,8 @@ loop described above, which has no seam by construction.</p>
   <li>A drag turns the camera at most about 11 degrees, and the idle sway adds up to 3 more. Past that, the painted-in
   areas start to show.</li>
   <li>Figures the detector misses and nobody boxes stay part of the painting's surface.</li>
+  <li>The walk is rougher than the main view: pieces stand as flats, and the repainted floor is softer than the paint.
+  Each imagined margin is one draw from a general model, and some carry things from other kinds of pictures.</li>
   <li>Water outlines are drawn by hand, a quick first pass on all eight paintings that have them.</li>
   <li>The depth-order pairs are few and rough. More pairs from several people, or a small study where viewers compare
   scenes, would say more than our numbers do.</li>

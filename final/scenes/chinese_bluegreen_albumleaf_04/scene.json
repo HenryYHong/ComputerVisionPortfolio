@@ -1,6 +1,6 @@
 {
  "id": "chinese_bluegreen_albumleaf_04",
- "built": 1796184225,
+ "built": 1796726587,
  "width": 1562,
  "height": 1435,
  "model": "Depth-Anything-V2-Base",
@@ -39,5 +39,26 @@
   "height": 2765,
   "water": "No clear river; bands of white mist flow between the hills like a lake of cloud across the middle.",
   "depth_notes": "Foreground slope with a roof at bottom right, then a wooded plain with buildings, then layered ridges and temples at the top; mist bands separate each depth layer and trees shrink with distance."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.933911,
+   -2.626818,
+   0.752933,
+   -0.185279,
+   0.142981
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 5,
+  "cutouts": 7,
+  "lift": {},
+  "wall_row": 0.4998,
+  "limit_row": 0.2
  }
 }

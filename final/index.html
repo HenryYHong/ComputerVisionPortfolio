@@ -53,6 +53,9 @@
     <button id="bDepth">Depth map</button>
     <button id="bWire">Mesh</button>
     <button id="bFill" class="on">Fill behind</button>
+    <button id="bMat" class="on" style="display:none" title="The mat's window at the original painting's edges. Off: the whole imagined picture">Window</button>
+    <button id="bWalk" title="First person: walk into the painting">Walk</button>
+    <button id="bStage" class="on" style="display:none" title="Walk in a stage set: a flat floor, walls at the back and flat cutouts. Off: every pixel stands at its own depth">Stage</button>
     <button id="bReset">Reset view</button>
     <button id="bJourney">Journey</button>
   </div>
@@ -61,6 +64,6 @@
 <div id="loading"></div>
 <div id="gallery"></div>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
-<script type="module" src="./viewer.js?v=18"></script>
+<script type="module" src="./viewer.js?v=29"></script>
 </body>
 </html>

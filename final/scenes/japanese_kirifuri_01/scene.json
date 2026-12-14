@@ -1,6 +1,6 @@
 {
  "id": "japanese_kirifuri_01",
- "built": 1796343884,
+ "built": 1796727421,
  "width": 1090,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
@@ -11,12 +11,12 @@
   {
    "color": "color0.jpg",
    "depth": "depth0.png",
-   "edge_fraction": 0.00101
+   "edge_fraction": 0.001
   },
   {
    "color": "color1.jpg",
    "depth": "depth1.png",
-   "edge_fraction": 0.0007
+   "edge_fraction": 0.00071
   },
   {
    "color": "color2.jpg",
@@ -28,7 +28,101 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 6
+  "count": 6,
+  "cards": [
+   {
+    "k": 2,
+    "label": "a person a man",
+    "box": [
+     0.39817,
+     0.81125,
+     0.5,
+     0.99062
+    ],
+    "foot": [
+     0.43853,
+     0.99062
+    ],
+    "near": 0.86038
+   },
+   {
+    "k": 3,
+    "label": "a person a man",
+    "box": [
+     0.3211,
+     0.79812,
+     0.40642,
+     0.97
+    ],
+    "foot": [
+     0.36239,
+     0.97
+    ],
+    "near": 0.86026
+   },
+   {
+    "k": 4,
+    "label": "a person a man",
+    "box": [
+     0.8844,
+     0.32875,
+     1.0,
+     0.41375
+    ],
+    "foot": [
+     0.92844,
+     0.41375
+    ],
+    "near": 0.27843
+   },
+   {
+    "k": 5,
+    "label": "a person",
+    "box": [
+     0.5055,
+     0.87562,
+     0.61376,
+     0.9975
+    ],
+    "foot": [
+     0.59083,
+     0.9975
+    ],
+    "near": 0.95769
+   },
+   {
+    "k": 6,
+    "label": "a person",
+    "box": [
+     0.79633,
+     0.2575,
+     0.89817,
+     0.37688
+    ],
+    "foot": [
+     0.85459,
+     0.37688
+    ],
+    "near": 0.22412
+   },
+   {
+    "k": 7,
+    "label": "a dog",
+    "box": [
+     0.60459,
+     0.94,
+     0.67706,
+     0.99438
+    ],
+    "foot": [
+     0.65229,
+     0.99438
+    ],
+    "near": 0.94295
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "warp",
@@ -47,5 +141,35 @@
   "height": 1819,
   "water": "Waterfall: a huge cascade fills the left and center of the image, pooling into foaming water at the bottom edge.",
   "depth_notes": "Three small travelers in the foreground at the base, the massive white-blue fall and rock buttresses in the middle, trees and two figures on the upper right ridge; depth is shown by overlap, scale of the tiny figures, and position on the page, with little haze."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.910215,
+   -2.069215,
+   -0.278335,
+   -0.175576,
+   -0.43232
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 13,
+  "cutouts": 8,
+  "lift": {
+   "4": [
+    0.1725,
+    0.09063
+   ],
+   "6": [
+    0.24624,
+    -0.04289
+   ]
+  },
+  "wall_row": -0.7947,
+  "limit_row": -0.7947
  }
 }

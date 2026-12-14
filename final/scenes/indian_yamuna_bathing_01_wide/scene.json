@@ -1,0 +1,168 @@
+{
+ "id": "indian_yamuna_bathing_01_wide",
+ "built": 1796727414,
+ "width": 1709,
+ "height": 2080,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00076
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00109
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 5,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a cow a horse an animal",
+    "box": [
+     0.54886,
+     0.18606,
+     0.82797,
+     0.56587
+    ],
+    "foot": [
+     0.75307,
+     0.56587
+    ],
+    "near": 0.40784
+   },
+   {
+    "k": 2,
+    "label": "a person a woman",
+    "box": [
+     0.46401,
+     0.61683,
+     0.82563,
+     0.83942
+    ],
+    "foot": [
+     0.75015,
+     0.83942
+    ],
+    "near": 0.67893
+   },
+   {
+    "k": 3,
+    "label": "a person",
+    "box": [
+     0.18958,
+     0.57644,
+     0.47162,
+     0.84135
+    ],
+    "foot": [
+     0.39965,
+     0.84135
+    ],
+    "near": 0.67901
+   },
+   {
+    "k": 4,
+    "label": "a person a woman",
+    "box": [
+     0.42539,
+     0.49183,
+     0.5354,
+     0.66298
+    ],
+    "foot": [
+     0.47455,
+     0.66298
+    ],
+    "near": 0.5434
+   },
+   {
+    "k": 5,
+    "label": "a person a man",
+    "box": [
+     0.29783,
+     0.47644,
+     0.42832,
+     0.65096
+    ],
+    "foot": [
+     0.34406,
+     0.65096
+    ],
+    "near": 0.51809
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 25% added on each side, 15% above and below).",
+ "window": [
+  0.16676,
+  0.11538,
+  0.83324,
+  0.88462
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "indian_yamuna_bathing_01_wide",
+  "title": "Krishna Playing with the Gopis in the Yamuna, imagined wider",
+  "artist": "Unknown",
+  "date": "c. 1770",
+  "culture": "Pahari kingdoms, Northern India",
+  "style": "Pahari miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/2018.118",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2018.118/2018.118_print.jpg",
+  "license": "CC0",
+  "width": 2135,
+  "height": 3000,
+  "water": "A river fills the lower two thirds of the image with stylized gray wave patterns where Krishna and the gopis swim.",
+  "depth_notes": "Swimmers are nearest; the river bank and clothes on the shore are in the middle; the tree and a flat yellow sky with sun are far; depth is shown by overlap and stacked bands rather than perspective.",
+  "expanded_from": "indian_yamuna_bathing_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   1.119706,
+   -3.490205,
+   1.334862,
+   0.254769,
+   -0.287395
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 8,
+  "cutouts": 5,
+  "lift": {
+   "1": [
+    -0.13174,
+    -0.13174
+   ]
+  },
+  "wall_row": 0.1026,
+  "limit_row": 0.1026
+ }
+}

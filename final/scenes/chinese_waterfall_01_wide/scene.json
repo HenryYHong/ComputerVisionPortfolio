@@ -1,0 +1,128 @@
+{
+ "id": "chinese_waterfall_01_wide",
+ "built": 1796726618,
+ "width": 1049,
+ "height": 2025,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00149
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.0011
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 2,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a man",
+    "box": [
+     0.33842,
+     0.47309,
+     0.48808,
+     0.62765
+    ],
+    "foot": [
+     0.40133,
+     0.62765
+    ],
+    "near": 0.23366
+   },
+   {
+    "k": 2,
+    "label": "a person",
+    "box": [
+     0.24595,
+     0.47605,
+     0.33746,
+     0.64
+    ],
+    "foot": [
+     0.28694,
+     0.64
+    ],
+    "near": 0.25556
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "water": "water.png",
+ "water_style": "streaks",
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 25% added on each side, 15% above and below).",
+ "window": [
+  0.16683,
+  0.11556,
+  0.83317,
+  0.88444
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "depth_scale": 0.65,
+ "meta": {
+  "id": "chinese_waterfall_01_wide",
+  "title": "Scholar Watching the Waterfall, imagined wider",
+  "artist": "Luo Ping",
+  "date": "1764",
+  "culture": "Chinese",
+  "style": "figural ink landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1975.95",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1975.95/1975.95_print.jpg",
+  "license": "CC0",
+  "width": 1357,
+  "height": 3000,
+  "water": "A waterfall drops down the pale cliff face at the right edge, feeding a stream that curves across the bottom foreground.",
+  "depth_notes": "Two figures and foreground rocks sit near the bottom, a huge cliff towers on the right, and the pale empty left background suggests distance; depth comes from overlap, scale contrast and the blank misty space.",
+  "expanded_from": "chinese_waterfall_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   1.12481,
+   -4.600119,
+   2.517997,
+   0.227671,
+   -0.086589
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 3,
+  "terraces": 13,
+  "cutouts": 2,
+  "lift": {
+   "1": [
+    -0.2553,
+    -0.2553
+   ],
+   "2": [
+    -0.28,
+    -0.28
+   ]
+  },
+  "wall_row": -0.969,
+  "limit_row": -0.969
+ }
+}

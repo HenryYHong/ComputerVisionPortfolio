@@ -1,6 +1,6 @@
 {
  "id": "indian_river_mango_01",
- "built": 1796343883,
+ "built": 1796727398,
  "width": 1158,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
@@ -13,7 +13,7 @@
   {
    "color": "color0.jpg",
    "depth": "depth0.png",
-   "edge_fraction": 0.00731
+   "edge_fraction": 0.00732
   },
   {
    "color": "color1.jpg",
@@ -23,7 +23,7 @@
   {
    "color": "color2.jpg",
    "depth": "depth2.png",
-   "edge_fraction": 0.0036
+   "edge_fraction": 0.00361
   },
   {
    "color": "color3.jpg",
@@ -35,7 +35,101 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 6
+  "count": 6,
+  "cards": [
+   {
+    "k": 2,
+    "label": "a person a woman",
+    "box": [
+     0.70553,
+     0.56625,
+     0.85492,
+     0.725
+    ],
+    "foot": [
+     0.78066,
+     0.725
+    ],
+    "near": 0.52804
+   },
+   {
+    "k": 3,
+    "label": "a person a woman",
+    "box": [
+     0.02073,
+     0.64,
+     0.18135,
+     0.81438
+    ],
+    "foot": [
+     0.10967,
+     0.81438
+    ],
+    "near": 0.6027
+   },
+   {
+    "k": 4,
+    "label": "a person a woman",
+    "box": [
+     0.11572,
+     0.64062,
+     0.26079,
+     0.80375
+    ],
+    "foot": [
+     0.19603,
+     0.80375
+    ],
+    "near": 0.61271
+   },
+   {
+    "k": 5,
+    "label": "a person",
+    "box": [
+     0.80829,
+     0.55875,
+     0.95855,
+     0.69125
+    ],
+    "foot": [
+     0.89033,
+     0.69125
+    ],
+    "near": 0.49723
+   },
+   {
+    "k": 6,
+    "label": "a person a woman",
+    "box": [
+     0.28497,
+     0.78812,
+     0.44819,
+     0.87188
+    ],
+    "foot": [
+     0.31347,
+     0.87188
+    ],
+    "near": 0.70109
+   },
+   {
+    "k": 7,
+    "label": "a",
+    "box": [
+     0.40415,
+     0.785,
+     0.53109,
+     0.86688
+    ],
+    "foot": [
+     0.44214,
+     0.86688
+    ],
+    "near": 0.70576
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "warp",
@@ -54,5 +148,26 @@
   "height": 3000,
   "water": "Women bathe and rest along a winding river that runs from the middle distance to the foreground, with a storm-dark sky above.",
   "depth_notes": "Women on rocky banks and in the water are nearest; a huge fruiting mango tree fills the midground; flat green plain and storm clouds are far; depth comes from the river receding, overlap of banks and trees, and the darker, hazier sky."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.336619,
+   -1.259359,
+   -0.170343,
+   -0.132124,
+   0.221073
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 19,
+  "cutouts": 8,
+  "lift": {},
+  "wall_row": -0.1163,
+  "limit_row": -0.1163
  }
 }

@@ -1,0 +1,194 @@
+{
+ "id": "indian_river_mango_01_wide",
+ "built": 1796727406,
+ "width": 2080,
+ "height": 2080,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.32
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00355
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00291
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.00053
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 6,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a woman",
+    "box": [
+     0.61442,
+     0.55096,
+     0.6976,
+     0.67308
+    ],
+    "foot": [
+     0.65625,
+     0.67308
+    ],
+    "near": 0.44834
+   },
+   {
+    "k": 2,
+    "label": "a person a woman",
+    "box": [
+     0.23317,
+     0.60769,
+     0.3226,
+     0.74183
+    ],
+    "foot": [
+     0.28269,
+     0.74183
+    ],
+    "near": 0.51991
+   },
+   {
+    "k": 3,
+    "label": "a person a woman",
+    "box": [
+     0.28606,
+     0.60817,
+     0.36683,
+     0.73365
+    ],
+    "foot": [
+     0.33077,
+     0.73365
+    ],
+    "near": 0.51824
+   },
+   {
+    "k": 4,
+    "label": "a person",
+    "box": [
+     0.67163,
+     0.54519,
+     0.75529,
+     0.64712
+    ],
+    "foot": [
+     0.71731,
+     0.64712
+    ],
+    "near": 0.41619
+   },
+   {
+    "k": 5,
+    "label": "a person a woman",
+    "box": [
+     0.38029,
+     0.72163,
+     0.47115,
+     0.78606
+    ],
+    "foot": [
+     0.39615,
+     0.78606
+    ],
+    "near": 0.57844
+   },
+   {
+    "k": 6,
+    "label": "a",
+    "box": [
+     0.44663,
+     0.71923,
+     0.51731,
+     0.78221
+    ],
+    "foot": [
+     0.46779,
+     0.78221
+    ],
+    "near": 0.57632
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 40% added on each side, 15% above and below).",
+ "window": [
+  0.22163,
+  0.11538,
+  0.77837,
+  0.88462
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "indian_river_mango_01_wide",
+  "title": "Women Enjoying the River at the Forest's Edge, imagined wider",
+  "artist": "Hunhar II (Murshidabad or Lucknow)",
+  "date": "c. 1765",
+  "culture": "Mughal India (provincial)",
+  "style": "Mughal landscape miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/2013.351.a",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2013.351.a/2013.351.a_print.jpg",
+  "license": "CC0",
+  "width": 2171,
+  "height": 3000,
+  "water": "Women bathe and rest along a winding river that runs from the middle distance to the foreground, with a storm-dark sky above.",
+  "depth_notes": "Women on rocky banks and in the water are nearest; a huge fruiting mango tree fills the midground; flat green plain and storm clouds are far; depth comes from the river receding, overlap of banks and trees, and the darker, hazier sky.",
+  "expanded_from": "indian_river_mango_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.785585,
+   -2.850242,
+   1.104775,
+   0.112539,
+   -0.084313
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 1,
+  "terraces": 23,
+  "cutouts": 8,
+  "lift": {
+   "1": [
+    -0.34616,
+    -0.34616
+   ],
+   "4": [
+    -0.29424,
+    -0.31873
+   ]
+  },
+  "wall_row": -0.5271,
+  "limit_row": -0.5271
+ }
+}

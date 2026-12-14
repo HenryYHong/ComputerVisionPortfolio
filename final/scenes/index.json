@@ -12,6 +12,18 @@
   "height": 1435
  },
  {
+  "id": "chinese_bluegreen_albumleaf_04_wide",
+  "title": "Mt. Biyan (Green Cliff), imagined wider",
+  "artist": "Song Xu",
+  "date": "c. 1588",
+  "style": "blue-green landscape",
+  "culture": "Chinese",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1998.78.4",
+  "width": 2342,
+  "height": 1865
+ },
+ {
   "id": "chinese_bluegreen_waterfall_03",
   "title": "Playing the Qin in a Secluded Valley",
   "artist": "Wen Zhengming",
@@ -22,6 +34,18 @@
   "object_url": "https://clevelandart.org/art/1969.60",
   "width": 595,
   "height": 1560
+ },
+ {
+  "id": "chinese_bluegreen_waterfall_03_wide",
+  "title": "Playing the Qin in a Secluded Valley, imagined wider",
+  "artist": "Wen Zhengming",
+  "date": "1548",
+  "style": "blue-green landscape",
+  "culture": "Chinese",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1969.60",
+  "width": 1071,
+  "height": 2028
  },
  {
   "id": "chinese_ink_mountains_05",
@@ -60,6 +84,18 @@
   "height": 1557
  },
  {
+  "id": "chinese_waterfall_01_wide",
+  "title": "Scholar Watching the Waterfall, imagined wider",
+  "artist": "Luo Ping",
+  "date": "1764",
+  "style": "figural ink landscape",
+  "culture": "Chinese",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1975.95",
+  "width": 1049,
+  "height": 2025
+ },
+ {
   "id": "chinese_waterfall_02",
   "title": "Empty Arbor and Rapid Waterfall",
   "artist": "Zhang Ning",
@@ -84,6 +120,18 @@
   "height": 1562
  },
  {
+  "id": "indian_kota_pavilion_01_wide",
+  "title": "Royal women shooting from a pavilion, imagined wider",
+  "artist": "Unknown",
+  "date": "c. 1810",
+  "style": "Rajput miniature",
+  "culture": "Rajput Kingdom of Kota, Rajasthan",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1955.48",
+  "width": 2031,
+  "height": 2030
+ },
+ {
   "id": "indian_krishna_cows_01",
   "title": "Krishna summoning the cows",
   "artist": "Unknown",
@@ -94,6 +142,18 @@
   "object_url": "https://clevelandart.org/art/1989.339",
   "width": 1600,
   "height": 1289
+ },
+ {
+  "id": "indian_krishna_cows_01_wide",
+  "title": "Krishna summoning the cows, imagined wider",
+  "artist": "Unknown",
+  "date": "c. 1780-90",
+  "style": "Pahari miniature",
+  "culture": "Pahari kingdoms, Northern India",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1989.339",
+  "width": 2400,
+  "height": 1675
  },
  {
   "id": "indian_mewar_hunt_01",
@@ -108,6 +168,18 @@
   "height": 1443
  },
  {
+  "id": "indian_mewar_hunt_01_wide",
+  "title": "Maharana Jagat Singh II Hunting, imagined wider",
+  "artist": "Jugarsi, son of Jiva",
+  "date": "1747",
+  "style": "Rajput miniature",
+  "culture": "Rajput Kingdom of Mewar, Udaipur",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1998.102",
+  "width": 2400,
+  "height": 1875
+ },
+ {
   "id": "indian_river_mango_01",
   "title": "Women Enjoying the River at the Forest's Edge",
   "artist": "Hunhar II (Murshidabad or Lucknow)",
@@ -118,6 +190,18 @@
   "object_url": "https://clevelandart.org/art/2013.351.a",
   "width": 1158,
   "height": 1600
+ },
+ {
+  "id": "indian_river_mango_01_wide",
+  "title": "Women Enjoying the River at the Forest's Edge, imagined wider",
+  "artist": "Hunhar II (Murshidabad or Lucknow)",
+  "date": "c. 1765",
+  "style": "Mughal landscape miniature",
+  "culture": "Mughal India (provincial)",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/2013.351.a",
+  "width": 2080,
+  "height": 2080
  },
  {
   "id": "indian_yamuna_bathing_01",
@@ -132,6 +216,18 @@
   "height": 1600
  },
  {
+  "id": "indian_yamuna_bathing_01_wide",
+  "title": "Krishna Playing with the Gopis in the Yamuna, imagined wider",
+  "artist": "Unknown",
+  "date": "c. 1770",
+  "style": "Pahari miniature",
+  "culture": "Pahari kingdoms, Northern India",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/2018.118",
+  "width": 1709,
+  "height": 2080
+ },
+ {
   "id": "japanese_kirifuri_01",
   "title": "Kirifuri Waterfall at Kurokami Mountain in Shimotsuke (Shimotsuke Kurokamiyama Kirifuri no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri)",
   "artist": "Katsushika Hokusai",
@@ -142,6 +238,18 @@
   "object_url": "https://www.metmuseum.org/art/collection/search/55019",
   "width": 1090,
   "height": 1600
+ },
+ {
+  "id": "japanese_kirifuri_01_wide",
+  "title": "Kirifuri Waterfall at Kurokami Mountain in Shimotsuke (Shimotsuke Kurokamiyama Kirifuri no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), imagined wider",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1832",
+  "style": "ukiyo-e",
+  "culture": "Japan",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55019",
+  "width": 1634,
+  "height": 2080
  },
  {
   "id": "japanese_korean_geese_01",
@@ -168,6 +276,18 @@
   "height": 1581
  },
  {
+  "id": "japanese_ono_01_wide",
+  "title": "Ono Waterfall on the Kisokaidō (Kisokaidō Ono no bakufu), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), imagined wider",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1832",
+  "style": "ukiyo-e",
+  "culture": "Japan",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55020",
+  "width": 1927,
+  "height": 2055
+ },
+ {
   "id": "japanese_sesson_01",
   "title": "Landscape",
   "artist": "Follower of Sesson Shūkei",
@@ -190,5 +310,17 @@
   "object_url": "https://www.metmuseum.org/art/collection/search/55025",
   "width": 1116,
   "height": 1600
+ },
+ {
+  "id": "japanese_yoro_01_wide",
+  "title": "Yōrō Waterfall in Mino Province (Mino no Yōrō no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), imagined wider",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1827",
+  "style": "ukiyo-e",
+  "culture": "Japan",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55025",
+  "width": 2008,
+  "height": 2080
  }
 ]

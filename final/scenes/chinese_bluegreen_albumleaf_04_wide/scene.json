@@ -1,0 +1,76 @@
+{
+ "id": "chinese_bluegreen_albumleaf_04_wide",
+ "built": 1796726599,
+ "width": 2342,
+ "height": 1865,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00155
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00048
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 25% added on each side, 15% above and below).",
+ "window": [
+  0.16652,
+  0.11528,
+  0.83348,
+  0.88472
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "chinese_bluegreen_albumleaf_04_wide",
+  "title": "Mt. Biyan (Green Cliff), imagined wider",
+  "artist": "Song Xu",
+  "date": "c. 1588",
+  "culture": "Chinese",
+  "style": "blue-green landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1998.78.4",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1998.78.4/1998.78.4_print.jpg",
+  "license": "CC0",
+  "width": 3000,
+  "height": 2765,
+  "water": "No clear river; bands of white mist flow between the hills like a lake of cloud across the middle.",
+  "depth_notes": "Foreground slope with a roof at bottom right, then a wooded plain with buildings, then layered ridges and temples at the top; mist bands separate each depth layer and trees shrink with distance.",
+  "expanded_from": "chinese_bluegreen_albumleaf_04"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   1.028911,
+   -2.220837,
+   0.065725,
+   -0.120939,
+   0.343699
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 3,
+  "terraces": 4,
+  "cutouts": 16,
+  "lift": {},
+  "wall_row": 0.7358,
+  "limit_row": 0.2
+ }
+}

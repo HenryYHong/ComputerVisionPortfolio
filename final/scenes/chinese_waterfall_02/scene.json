@@ -1,6 +1,6 @@
 {
  "id": "chinese_waterfall_02",
- "built": 1796343882,
+ "built": 1796726625,
  "width": 534,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
@@ -18,12 +18,12 @@
   {
    "color": "color1.jpg",
    "depth": "depth1.png",
-   "edge_fraction": 0.00321
+   "edge_fraction": 0.0032
   },
   {
    "color": "color2.jpg",
    "depth": "depth2.png",
-   "edge_fraction": 0.0022
+   "edge_fraction": 0.00218
   },
   {
    "color": "color3.jpg",
@@ -35,7 +35,26 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 1
+  "count": 1,
+  "cards": [
+   {
+    "k": 1,
+    "label": "hut",
+    "box": [
+     0.56554,
+     0.55125,
+     0.85019,
+     0.60312
+    ],
+    "foot": [
+     0.66479,
+     0.60312
+    ],
+    "near": 0.1949
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "streaks",
@@ -54,5 +73,26 @@
   "height": 3000,
   "water": "A thin waterfall falls from the upper cliff at center-right down to a small stream pooling at the bottom left.",
   "depth_notes": "Large pines and rocks fill the foreground, a pavilion sits at midground, and hazy cliffs rise at the top; depth is shown by overlapping tiers, soft wash on the far cliffs and the vertical stacking of planes."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.832578,
+   -3.999465,
+   2.351955,
+   -0.192468,
+   0.634558
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 3,
+  "terraces": 7,
+  "cutouts": 11,
+  "lift": {},
+  "wall_row": -0.6729,
+  "limit_row": -0.6729
  }
 }

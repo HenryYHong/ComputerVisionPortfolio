@@ -1,0 +1,78 @@
+{
+ "id": "chinese_bluegreen_waterfall_03_wide",
+ "built": 1796726610,
+ "width": 1071,
+ "height": 2028,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00031
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00045
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "water": "water.png",
+ "water_style": "warp",
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 40% added on each side, 15% above and below).",
+ "window": [
+  0.22222,
+  0.11538,
+  0.77778,
+  0.88462
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "chinese_bluegreen_waterfall_03_wide",
+  "title": "Playing the Qin in a Secluded Valley, imagined wider",
+  "artist": "Wen Zhengming",
+  "date": "1548",
+  "culture": "Chinese",
+  "style": "blue-green landscape",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1969.60",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1969.60/1969.60_print.jpg",
+  "license": "CC0",
+  "width": 1297,
+  "height": 3000,
+  "water": "Several cascades run through the central valley, from the misty gorge near the top down to a stream at the bottom.",
+  "depth_notes": "Bottom foreground has dark-green trees and rocks, a winding valley fills the middle, and jagged pale peaks rise at the top; depth comes from overlap, lighter washes and smaller scale with height.",
+  "expanded_from": "chinese_bluegreen_waterfall_03"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.862229,
+   -3.34058,
+   1.479711,
+   -0.032663,
+   -0.040787
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 2,
+  "terraces": 28,
+  "cutouts": 9,
+  "lift": {},
+  "wall_row": -0.6069,
+  "limit_row": -0.6069
+ }
+}

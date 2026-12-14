@@ -1,13 +1,13 @@
 {
  "id": "japanese_yoro_01",
- "built": 1796343884,
+ "built": 1796727455,
  "width": 1116,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
  "short_side": 518,
  "edge_tau": 0.045,
  "cuts": [
-  0.52
+  0.47
  ],
  "plates": [
   {
@@ -18,12 +18,12 @@
   {
    "color": "color1.jpg",
    "depth": "depth1.png",
-   "edge_fraction": 0.00463
+   "edge_fraction": 0.00456
   },
   {
    "color": "color2.jpg",
    "depth": "depth2.png",
-   "edge_fraction": 0.00195
+   "edge_fraction": 0.00145
   },
   {
    "color": "color3.jpg",
@@ -35,7 +35,56 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 3
+  "count": 3,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a",
+    "box": [
+     0.35305,
+     0.72875,
+     0.58602,
+     0.97938
+    ],
+    "foot": [
+     0.48835,
+     0.97938
+    ],
+    "near": 0.45904
+   },
+   {
+    "k": 2,
+    "label": "a person a woman",
+    "box": [
+     0.88799,
+     0.88125,
+     1.0,
+     0.97812
+    ],
+    "foot": [
+     0.97312,
+     0.97812
+    ],
+    "near": 0.54554
+   },
+   {
+    "k": 3,
+    "label": "a person",
+    "box": [
+     0.85125,
+     0.81312,
+     0.95699,
+     0.89125
+    ],
+    "foot": [
+     0.92921,
+     0.89125
+    ],
+    "near": 0.46864
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "warp",
@@ -54,5 +103,26 @@
   "height": 3000,
   "water": "Waterfall: a tall straight cascade in the center, with spray at its base and a wave-like stream at lower left.",
   "depth_notes": "A thatched roof and travelers in the near foreground, the waterfall and spray in the middle, green cliffs and clouds far above; the painter uses overlap, gradient haze/mist around the fall and size contrast."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.623911,
+   -4.007402,
+   2.344445,
+   0.462384,
+   -0.848051
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 3,
+  "terraces": 9,
+  "cutouts": 8,
+  "lift": {},
+  "wall_row": -0.4337,
+  "limit_row": -0.4337
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "chinese_ink_streams_06",
- "built": 1796184895,
+ "built": 1796726615,
  "width": 601,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
@@ -16,7 +16,7 @@
   {
    "color": "color1.jpg",
    "depth": "depth1.png",
-   "edge_fraction": 0.00078
+   "edge_fraction": 0.00079
   },
   {
    "color": "color2.jpg",
@@ -39,5 +39,26 @@
   "height": 3000,
   "water": "A faint waterfall appears near the upper right of the central mountain, and a stream runs at the bottom near the grove and pavilion.",
   "depth_notes": "Foreground trees and a pavilion sit at the bottom, a monumental mountain mass of stacked ridges rises through the middle, and the summit fades into the top; depth comes from stacked overlapping ridges, ink density and size."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.781817,
+   -2.666136,
+   0.895032,
+   0.350653,
+   -0.279334
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 1,
+  "terraces": 13,
+  "cutouts": 6,
+  "lift": {},
+  "wall_row": -0.3358,
+  "limit_row": -0.3358
  }
 }

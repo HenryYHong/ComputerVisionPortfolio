@@ -1,6 +1,6 @@
 {
  "id": "indian_yamuna_bathing_01",
- "built": 1796343883,
+ "built": 1796727409,
  "width": 1139,
  "height": 1600,
  "model": "Depth-Anything-V2-Base",
@@ -11,7 +11,7 @@
   {
    "color": "color0.jpg",
    "depth": "depth0.png",
-   "edge_fraction": 0.00022
+   "edge_fraction": 0.00023
   },
   {
    "color": "color1.jpg",
@@ -28,7 +28,86 @@
   "color": "figures.jpg",
   "alpha": "figures_a.png",
   "depth": "figures_d.png",
-  "count": 5
+  "count": 5,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a cow a horse an animal",
+    "box": [
+     0.57331,
+     0.09188,
+     0.9921,
+     0.58562
+    ],
+    "foot": [
+     0.87972,
+     0.58562
+    ],
+    "near": 0.35665
+   },
+   {
+    "k": 2,
+    "label": "a person a woman",
+    "box": [
+     0.44601,
+     0.65188,
+     0.98859,
+     0.94125
+    ],
+    "foot": [
+     0.87533,
+     0.94125
+    ],
+    "near": 0.83629
+   },
+   {
+    "k": 3,
+    "label": "a person",
+    "box": [
+     0.03424,
+     0.59938,
+     0.45742,
+     0.94375
+    ],
+    "foot": [
+     0.34943,
+     0.94375
+    ],
+    "near": 0.80137
+   },
+   {
+    "k": 4,
+    "label": "a person a woman",
+    "box": [
+     0.38806,
+     0.48938,
+     0.55312,
+     0.71188
+    ],
+    "foot": [
+     0.46181,
+     0.71188
+    ],
+    "near": 0.48935
+   },
+   {
+    "k": 5,
+    "label": "a person a man",
+    "box": [
+     0.19666,
+     0.46938,
+     0.39245,
+     0.69625
+    ],
+    "foot": [
+     0.26602,
+     0.69625
+    ],
+    "near": 0.44598
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
  },
  "water": "water.png",
  "water_style": "warp",
@@ -47,5 +126,31 @@
   "height": 3000,
   "water": "A river fills the lower two thirds of the image with stylized gray wave patterns where Krishna and the gopis swim.",
   "depth_notes": "Swimmers are nearest; the river bank and clothes on the shore are in the middle; the tree and a flat yellow sky with sun are far; depth is shown by overlap and stacked bands rather than perspective."
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.637437,
+   -2.615371,
+   0.992579,
+   0.23049,
+   -0.191784
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 3,
+  "terraces": 2,
+  "cutouts": 4,
+  "lift": {
+   "1": [
+    -0.17124,
+    -0.17124
+   ]
+  },
+  "wall_row": 0.1962,
+  "limit_row": 0.1962
  }
 }

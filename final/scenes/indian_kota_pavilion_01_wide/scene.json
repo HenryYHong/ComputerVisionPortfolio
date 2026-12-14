@@ -1,0 +1,203 @@
+{
+ "id": "indian_kota_pavilion_01_wide",
+ "built": 1796727342,
+ "width": 2031,
+ "height": 2030,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.21
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00249
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.0017
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 7e-05
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 7,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a lion a tiger an animal",
+    "box": [
+     0.57558,
+     0.63251,
+     0.77203,
+     0.71232
+    ],
+    "foot": [
+     0.64106,
+     0.71232
+    ],
+    "near": 0.46883
+   },
+   {
+    "k": 2,
+    "label": "an",
+    "box": [
+     0.57164,
+     0.48867,
+     0.73166,
+     0.63498
+    ],
+    "foot": [
+     0.60611,
+     0.63498
+    ],
+    "near": 0.38891
+   },
+   {
+    "k": 3,
+    "label": "a deer a tiger an animal",
+    "box": [
+     0.37026,
+     0.74877,
+     0.5229,
+     0.84828
+    ],
+    "foot": [
+     0.41064,
+     0.84828
+    ],
+    "near": 0.66769
+   },
+   {
+    "k": 4,
+    "label": "group",
+    "box": [
+     0.40571,
+     0.25074,
+     0.61841,
+     0.39606
+    ],
+    "foot": [
+     0.53964,
+     0.39606
+    ],
+    "near": 0.11418
+   },
+   {
+    "k": 5,
+    "label": "a bird",
+    "box": [
+     0.26292,
+     0.3867,
+     0.33186,
+     0.44581
+    ],
+    "foot": [
+     0.29739,
+     0.44581
+    ],
+    "near": 0.26043
+   },
+   {
+    "k": 6,
+    "label": "a horse",
+    "box": [
+     0.1999,
+     0.7335,
+     0.25899,
+     0.75567
+    ],
+    "foot": [
+     0.22452,
+     0.75567
+    ],
+    "near": 0.54325
+   },
+   {
+    "k": 7,
+    "label": "a bird",
+    "box": [
+     0.48104,
+     0.5197,
+     0.51748,
+     0.54975
+    ],
+    "foot": [
+     0.50419,
+     0.54975
+    ],
+    "near": 0.27237
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 31% added on each side, 15% above and below).",
+ "window": [
+  0.19252,
+  0.11527,
+  0.80748,
+  0.88473
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "indian_kota_pavilion_01_wide",
+  "title": "Royal women shooting from a pavilion, imagined wider",
+  "artist": "Unknown",
+  "date": "c. 1810",
+  "culture": "Rajput Kingdom of Kota, Rajasthan",
+  "style": "Rajput miniature",
+  "museum": "Cleveland Museum of Art",
+  "object_url": "https://clevelandart.org/art/1955.48",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1955.48/1955.48_print.jpg",
+  "license": "CC0",
+  "width": 2398,
+  "height": 3000,
+  "water": "A lake or river appears as a dark band near the top between the hills and the red sunset sky, and a lotus pond with large pads sits mid-image.",
+  "depth_notes": "Lions, deer, and a blackbuck in the foreground; the pavilion, lotus pond and bamboo in the middle; rocky cliff with a small chhatri, lake, and sunset at the top; depth via overlap, tilted ground rising up the page, and shrinking animals.",
+  "expanded_from": "indian_kota_pavilion_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   0.809375,
+   -3.050213,
+   1.285212,
+   0.127372,
+   -0.134454
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 1,
+  "terraces": 12,
+  "cutouts": 13,
+  "lift": {
+   "4": [
+    0.20788,
+    -0.07118
+   ]
+  },
+  "wall_row": -0.1001,
+  "limit_row": -0.1001
+ }
+}

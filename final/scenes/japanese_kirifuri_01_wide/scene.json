@@ -1,0 +1,202 @@
+{
+ "id": "japanese_kirifuri_01_wide",
+ "built": 1796727432,
+ "width": 1634,
+ "height": 2080,
+ "model": "Depth-Anything-V2-Base",
+ "short_side": 518,
+ "edge_tau": 0.045,
+ "cuts": [
+  0.71
+ ],
+ "plates": [
+  {
+   "color": "color0.jpg",
+   "depth": "depth0.png",
+   "edge_fraction": 0.00169
+  },
+  {
+   "color": "color1.jpg",
+   "depth": "depth1.png",
+   "edge_fraction": 0.00387
+  },
+  {
+   "color": "color2.jpg",
+   "depth": "depth2.png",
+   "edge_fraction": 0.0021
+  },
+  {
+   "color": "color3.jpg",
+   "depth": "depth3.png",
+   "edge_fraction": 0.0
+  }
+ ],
+ "figures": {
+  "color": "figures.jpg",
+  "alpha": "figures_a.png",
+  "depth": "figures_d.png",
+  "count": 6,
+  "cards": [
+   {
+    "k": 1,
+    "label": "a person a man",
+    "box": [
+     0.43207,
+     0.73942,
+     0.5,
+     0.8774
+    ],
+    "foot": [
+     0.459,
+     0.8774
+    ],
+    "near": 0.49947
+   },
+   {
+    "k": 2,
+    "label": "a person a man",
+    "box": [
+     0.38066,
+     0.72933,
+     0.43758,
+     0.86154
+    ],
+    "foot": [
+     0.4082,
+     0.86154
+    ],
+    "near": 0.49728
+   },
+   {
+    "k": 3,
+    "label": "a person a man",
+    "box": [
+     0.75643,
+     0.36827,
+     0.83354,
+     0.43365
+    ],
+    "foot": [
+     0.7858,
+     0.43365
+    ],
+    "near": 0.22554
+   },
+   {
+    "k": 4,
+    "label": "a person",
+    "box": [
+     0.50367,
+     0.78894,
+     0.57589,
+     0.88269
+    ],
+    "foot": [
+     0.56059,
+     0.88269
+    ],
+    "near": 0.50964
+   },
+   {
+    "k": 5,
+    "label": "a person",
+    "box": [
+     0.69767,
+     0.31346,
+     0.76561,
+     0.40529
+    ],
+    "foot": [
+     0.73654,
+     0.40529
+    ],
+    "near": 0.19358
+   },
+   {
+    "k": 6,
+    "label": "a dog",
+    "box": [
+     0.56977,
+     0.83846,
+     0.61812,
+     0.88029
+    ],
+    "foot": [
+     0.60159,
+     0.88029
+    ],
+    "near": 0.50279
+   }
+  ],
+  "ids": "figures_k.png",
+  "rest_alpha": "figures_rest_a.png"
+ },
+ "water": "water.png",
+ "water_style": "warp",
+ "note": "Imagined wider: everything outside the original painting's edges was painted by Stable Diffusion (pipeline/expand.py, 25% added on each side, 15% above and below).",
+ "window": [
+  0.16646,
+  0.11538,
+  0.83354,
+  0.88462
+ ],
+ "limits": {
+  "yaw": 0.4,
+  "pitch": 0.22
+ },
+ "meta": {
+  "id": "japanese_kirifuri_01_wide",
+  "title": "Kirifuri Waterfall at Kurokami Mountain in Shimotsuke (Shimotsuke Kurokamiyama Kirifuri no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), imagined wider",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1832",
+  "culture": "Japan",
+  "style": "ukiyo-e",
+  "museum": "The Metropolitan Museum of Art",
+  "object_url": "https://www.metmuseum.org/art/collection/search/55019",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141247.jpg",
+  "license": "CC0",
+  "width": 1239,
+  "height": 1819,
+  "water": "Waterfall: a huge cascade fills the left and center of the image, pooling into foaming water at the bottom edge.",
+  "depth_notes": "Three small travelers in the foreground at the base, the massive white-blue fall and rock buttresses in the middle, trees and two figures on the upper right ridge; depth is shown by overlap, scale of the tiny figures, and position on the page, with little haze.",
+  "expanded_from": "japanese_kirifuri_01"
+ },
+ "walk": {
+  "map": "walk.png",
+  "ground": [
+   1.332854,
+   -6.458589,
+   4.9683,
+   -0.34874,
+   0.175243
+  ],
+  "scale": 2
+ },
+ "stage": {
+  "map": "stage.png",
+  "floor": "stage_floor.jpg",
+  "walls": 6,
+  "terraces": 12,
+  "cutouts": 16,
+  "lift": {
+   "1": [
+    -0.7548,
+    -0.96927
+   ],
+   "2": [
+    -0.72308,
+    -0.97271
+   ],
+   "4": [
+    -0.76538,
+    -0.96563
+   ],
+   "6": [
+    -0.76058,
+    -0.96101
+   ]
+  },
+  "wall_row": -0.9722,
+  "limit_row": -0.9722
+ }
+}
