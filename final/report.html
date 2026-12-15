@@ -59,11 +59,10 @@
 </figure>
 
 <h2>What we set out to do</h2>
-<p>A painting shows a place nobody photographed. We wanted to let a viewer step into one: turn their head and see the
+<p>We wanted to let a viewer step into a painting: turn their head and see the
 near trees slide in front of the far hills, and see the river actually run. One painting goes in, and a 3D scene comes
 out that runs in a web page. Apart from cropping the mount and, on the folding screen, cutting out the joins, the
-painting is not changed. Seen from the front, every brushstroke stays where the painter put it, and the only thing
-that moves on its own is the water.</p>
+painting is not changed. From the front it looks like the original, and only the water moves.</p>
 <p>We worked with sixteen paintings from China, India, Japan and Korea that show space in very different ways: Chinese
 landscapes in ink and in blue and green (five scrolls and an album leaf), Indian court miniatures from Rajasthan, the
 Punjab Hills and Murshidabad or Lucknow, and Japanese and Korean work, from Hokusai's waterfall prints to a sixteenth-century ink landscape on a folding screen.</p>
@@ -86,7 +85,7 @@ a camera move. Text2Cinemagraph [9] can animate existing paintings (Western ones
 the motion on a realistic twin of the image. Except for [17], where a person sets up the motion by hand, all of these
 get their motion from real video: a clip of the scene itself [6], or motion learned from videos of real scenes.</p>
 <p><b>Generating new scenes.</b> WonderJourney [10] starts from one image and generates a chain of new 3D scenes.
-It invents what is not in the picture, which is the opposite of what we want for a museum painting.</p>
+It invents what is not in the picture. For a museum painting we wanted the painting itself left as it is.</p>
 <p><b>Paintings specifically.</b> Kang et al. [16] estimate depth for East Asian landscape paintings by first
 translating the painting into a photo-like image and running a photo depth model on that. Their goal is depth for
 tactile 3D sculptures for blind and low-vision visitors, not views you can move through.</p>
@@ -108,8 +107,7 @@ separate pieces, they looked like a row of cardboard cutouts.</p>
   mountain. We did not retrain anything. The other ink scrolls keep the model's depth with a rule that the sky is farthest.</li>
   <li><b>People and animals as their own pieces, found automatically.</b> Tour Into the Picture [4] stood hand-cut
   billboards on the floor of its box. We find the figures with Grounding DINO and SAM, round them, keep a tight herd
-  as one piece, and stand each at the depth of the ground under its feet, so a herd of cows moves as cows and not as
-  a smear on the hillside.</li>
+  as one piece, and stand each at the depth of the ground under its feet, so a herd of cows moves together instead of smearing into the hillside.</li>
   <li><b>Only the water moves.</b> On the eight paintings with water, it is outlined once by hand and animated in
   the viewer, in 3D with the rest of the scene. We check it by measuring which pixels change when the camera is still.</li>
   <li><b>Walking into the painting.</b> A walk mode stands the painting up as a stage set, with the people and
@@ -124,8 +122,7 @@ out where they go wrong on paintings and what to do about it.</p>
 <h2>Data</h2>
 <p>Sixteen open-access (CC0) scans from the Cleveland Museum of Art and The Metropolitan Museum of Art, almost all
 3,000 pixels on the long side (we build at 1,600, and 2,400 for the wide screen): six Chinese, five Indian, four Japanese and one Korean. The museums also give title, artist,
-date and a page for each work, which we kept with each scene, along with our own notes on its water and depth cues. The scans are good, but they are scans of objects, and that
-showed up everywhere:</p>
+date and a page for each work, which we kept with each scene, along with our own notes on its water and depth cues. The scans are good, but they are photos of physical objects, which caused problems:</p>
 <ul>
   <li>Six include a strip of the mount or the scan's edge around the painting. The depth model reads the strip as a near frame.</li>
   <li>The Sesson landscape is a photo of a six-panel folding screen standing in a zigzag. Each panel is lit
@@ -197,7 +194,7 @@ the ground. They still looked wrong: the cut-out mountains popped out of the pag
   depth model puts the sky near and the mountains in a pit. Right: our layout, with the water receding up the page and
   each body of land standing on it.</figcaption>
 </figure>
-<p>What worked was to stop asking the model for the overall layout and build it the way these paintings are built:</p>
+<p>What worked was building the layout ourselves, the way these paintings are composed:</p>
 <ol>
   <li><b>A ground plane.</b> These landscapes are painted from a high place looking out over water and land. For a
   camera above a flat plane, inverse depth is a straight line in the image row, so the base depth is a ramp from
@@ -206,8 +203,7 @@ the ground. They still looked wrong: the cut-out mountains popped out of the pag
   connected body of ink is one landform. It sits on the plane at its lowest point and leans back as it rises, and past
   its outline it falls back to the plane over a wide soft edge. So the mountains are part of one continuous surface,
   with no depth edges to tear and nothing to fill except at the page border.</li>
-  <li><b>The model's local shape.</b> The model's overall layout is wrong on these paintings, but locally it is right
-  in a way the rules cannot be: a clump of pines stands off the cliff, a crag is round. It also reads much better once
+  <li><b>The model's local shape.</b> The model's overall layout is wrong on these paintings, but its local detail is still useful: a clump of pines stands off the cliff, a crag is round. The model also reads much better once
   the paper is flattened to one tone and only the ink is kept. So we take only its fine detail (its depth minus a
   blurred copy of itself), only on and around ink, and add it to the layout.</li>
   <li><b>Writing stays flat.</b> Ink that stands on no ground (an inscription, a seal, birds in the sky) is left flat on
@@ -288,7 +284,7 @@ and nothing at all should change.</p>
 <p>Our proposal planned to loop the water with Video Textures [6]. Since a painting has no video, we made a clip by
 warping the water and searched it for the best loop. The jump at the loop point was still 2.7 to 4.2 times a normal
 frame-to-frame change, and 2.0 to 2.5 times after a cross-fade. It was visible, so the viewer uses the three-copy
-loop described above, which has no seam by construction.</p>
+loop described above, which has no seam.</p>
 
 <h2>More scenes</h2>
 <figure class="wide">
@@ -311,8 +307,7 @@ Picture [4] does, as ground seen from above, here at 35 degrees. Whatever stands
 a pavilion) is found from where its foot meets the ground and stood up as one piece, and the people and animals from
 our figure step become cards that stand at their feet and turn to face you. With Stage on, the scene is built like a
 theater set: a flat floor, repainted under the cutouts, walls at a few distances at the back, and flat cutouts in
-between. Depth only decides where each piece stands, never its shape, so a depth error moves a piece a little instead
-of tearing it. W and S walk, A and D step sideways, and clicking a figure walks you up to it.</p>
+between. Depth only sets where each piece stands, not its shape, so a depth error shifts a piece a little but does not tear it. W and S walk, A and D step sideways, and clicking a figure walks you up to it.</p>
 <figure class="wide">
   <img src="report/walk_mango.jpg" alt="Walking into the river painting: the women and trees stand as cutouts on a flat floor">
   <figcaption>Walking into <i>Women Enjoying the River at the Forest's Edge</i>: the women and the trees stand as
@@ -322,8 +317,8 @@ of tearing it. W and S walk, A and D step sideways, and clicking a figure walks 
 more on each side and 15% above and below, a ring at a time, guided by a short description of what is in the scene.
 At rest a mat covers the new part, so you see the painting as it is. Turning the camera slides the imagined part into
 view, and the Window button shows all of it. Inside the frame the original's own depth, figures and water are kept.
-This is the one place we invent anything, so it is always labeled "imagined wider" and the painting itself is never
-changed, which is what separates it from WonderJourney [10].</p>
+This is the only part of the project that adds new content, so these versions are labeled "imagined wider" and the
+original painting is not changed. WonderJourney [10], by contrast, generates whole new scenes.</p>
 <figure class="wide">
   <div class="row">
     <img src="report/walk_krishna_original.jpg" alt="Krishna Summoning the Cows as painted" style="flex-grow:1.24">
